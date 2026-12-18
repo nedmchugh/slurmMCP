@@ -12,7 +12,7 @@ interrupted build can be resumed from the first unchecked item.
       error mapping, version detection) with unit and fuzz tests
 - [x] Phase 3: MCP tools and resources, input validation, safety flags,
       handler tests
-- [ ] Phase 4: fake Slurm binaries and standalone e2e suite (all degradation
+- [x] Phase 4: fake Slurm binaries and standalone e2e suite (all degradation
       scenarios)
 - [ ] Phase 5: live e2e mode, single-node test cluster, e2e-live.yml
 - [ ] Phase 6: documentation, release.yml, dependabot, templates, final

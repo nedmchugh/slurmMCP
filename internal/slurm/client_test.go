@@ -358,6 +358,23 @@ func TestListJobsDegradesWhenAccountingFails(t *testing.T) {
 			t.Errorf("%v %d %q", err, len(list.Jobs), list.Warnings)
 		}
 	})
+	// sacct before 23.02 exits 0 with slurmdbd down; every release must
+	// still report the history as unavailable rather than empty.
+	for _, v := range []string{"21.08", "22.05", "23.11", "24.11"} {
+		t.Run("slurmdbd down, text, "+v, func(t *testing.T) {
+			fe := (&fakeExec{}).
+				on("squeue", nil, fixture(t, "24.11", "jobs-text"), nil).
+				on("sacct", nil, fixture(t, v, "err-sacct-dbd-down"), nil)
+			c, _ := newTestClient(t, fe, ModeText, nil)
+			list, err := c.ListJobs(ctx, JobFilter{IncludeFinished: true})
+			if err != nil || len(list.Warnings) != 1 || !strings.Contains(list.Warnings[0], "accounting unavailable") {
+				t.Errorf("%v %q", err, list.Warnings)
+			}
+			if h := c.Health(ctx); h.Accounting.Status != StatusDown {
+				t.Errorf("accounting %+v", h.Accounting)
+			}
+		})
+	}
 	t.Run("sacct missing", func(t *testing.T) {
 		fe := (&fakeExec{}).on("squeue", nil, fixture(t, "24.11", "jobs-json"), nil)
 		bins := map[string]string{"squeue": "/usr/bin/squeue"}
@@ -790,5 +807,25 @@ func TestJSONReportedErrors(t *testing.T) {
 	list, err := c.ListJobs(context.Background(), JobFilter{IncludeFinished: true})
 	if err != nil || len(list.Warnings) != 1 || !strings.Contains(list.Warnings[0], "boom") {
 		t.Errorf("%v %q", err, list.Warnings)
+	}
+}
+
+func TestNodesWithoutScontrolUseSinfo(t *testing.T) {
+	fe := (&fakeExec{}).
+		on("sinfo", []string{"-N", "-h"}, fixture(t, "24.11", "nodes-text"), nil)
+	bins := map[string]string{"sinfo": "/usr/bin/sinfo", "squeue": "/usr/bin/squeue"}
+	c, _ := newTestClient(t, fe, "", bins)
+	nodes, err := c.ListNodes(context.Background(), NodeFilter{})
+	if err != nil || len(nodes) != 2 {
+		t.Fatalf("ListNodes: %v %v", nodes, err)
+	}
+	if len(fe.callsTo("scontrol")) != 0 {
+		t.Error("scontrol run although missing")
+	}
+
+	// A forced JSON mode is honoured: the error names the missing command.
+	c, _ = newTestClient(t, fe, ModeJSON, bins)
+	if _, err := c.ListNodes(context.Background(), NodeFilter{}); !IsKind(err, KindCommandNotFound) {
+		t.Errorf("forced JSON: %v", err)
 	}
 }

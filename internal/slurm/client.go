@@ -222,6 +222,15 @@ func (c *Client) run(ctx context.Context, cmd Command, op string) (Result, error
 	if res.ExitCode != 0 {
 		return res, commandError(cmd.Name, cmd.Args, res, op)
 	}
+	// WORKAROUND: sacct before 23.02 exits 0 when it cannot reach slurmdbd:
+	// it prints the errors on stderr and nothing on stdout, which would
+	// otherwise read as "no jobs" (recorded in testdata/slurm-21.08 and
+	// 22.05, err-sacct-dbd-down). Treat a successful sacct whose stderr says
+	// the database is unreachable as the failure it is. Later releases exit
+	// 1, which the check above handles.
+	if cmd.Name == cmdSacct && len(res.Stderr) > 0 && classify(cmd.Name, string(res.Stderr)) == KindAccountingUnavailable {
+		return res, commandError(cmd.Name, cmd.Args, res, op)
+	}
 	return res, nil
 }
 
@@ -231,6 +240,13 @@ func (c *Client) run(ctx context.Context, cmd Command, op string) (Result, error
 func (c *Client) query(ctx context.Context, op string, build func(mode string) Command, parse func(mode string, out []byte) error) error {
 	mode := c.modeFor(build(ModeJSON).Name)
 	cmd := build(mode)
+	// In JSON mode node queries use scontrol, in text mode sinfo. If only
+	// the text-mode command is installed, use it rather than fail.
+	if mode == ModeJSON && c.forcedMode == "" && !c.bins.Has(cmd.Name) {
+		if text := build(ModeText); text.Name != cmd.Name && c.bins.Has(text.Name) {
+			mode, cmd = ModeText, text
+		}
+	}
 	res, err := c.run(ctx, cmd, op)
 	if err != nil && mode == ModeJSON && c.forcedMode == "" && IsKind(err, KindJSONUnsupported) {
 		c.markTextOnly(cmd.Name, err)
@@ -641,7 +657,7 @@ func (c *Client) cancel(ctx context.Context, id string) (CancelResult, error) {
 				Msg: fmt.Sprintf("job %s has already finished (state %s); nothing to cancel", id, fin.Jobs[0].State)}
 		}
 		return CancelResult{}, &Error{Kind: KindNotFound, ExitCode: -1,
-			Msg: fmt.Sprintf("job %s is not pending or running", id)}
+			Msg: fmt.Sprintf("job %s not found: it is not pending or running", id)}
 	}
 	if _, err := c.run(ctx, scancelCmd(id), "cancel job "+id); err != nil {
 		return CancelResult{}, err

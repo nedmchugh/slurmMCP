@@ -64,9 +64,10 @@ linters:
     presets:
       - std-error-handling
     rules:
-      # The fake Slurm binaries emulate Slurm commands, which print to stdout.
+      # The fake Slurm binaries emulate Slurm commands, which print to stdout,
+      # and read fixture files named by the test environment by design.
       - path: ^test/fakeslurm/
-        linters: [forbidigo]
+        linters: [forbidigo, gosec, noctx]
       # Tests may print; the test helper process stands in for Slurm commands.
       - path: _test\.go
         linters: [gosec, noctx, forbidigo]

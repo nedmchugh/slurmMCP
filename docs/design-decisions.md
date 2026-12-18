@@ -144,6 +144,36 @@ and `slurm://jobs/{id}` return the same JSON as `cluster_health`,
 `list_nodes`, `get_node`, `list_jobs` and `get_job_status`, for clients
 that attach context through resources rather than tool calls.
 
+## Fake Slurm commands written in Go
+
+The standalone end-to-end tests run the real slurm-mcp binary against
+fake Slurm commands: one small Go program (`test/fakeslurm`) installed
+under each command's name, which acts as the command it was invoked as and
+replays the output recorded from real Slurm in `testdata/`. Writing it in
+Go rather than as shell scripts keeps it portable (no dependency on a
+particular shell or on utilities that differ between systems), reviewable
+and lint-checked, and lets it share the fixtures with the unit tests. It
+interprets the options slurm-mcp uses, not Slurm's full syntax, and fails
+loudly (and the tests fail) on anything else. Scenarios (unreachable
+controller, slurmdbd down, malformed output, hanging commands) are chosen
+through environment variables; missing commands are simulated by not
+installing them.
+
+## A controller that does not answer in time is down
+
+`cluster_health` reports the controller (or accounting) as `down` when
+`scontrol ping` (or the `sacct` probe) does not finish within the
+timeout, with the timeout in the detail. Slurm's own ping reports an
+unresponsive controller as DOWN, after its own, longer timeout.
+
+## Forced parse modes are strict
+
+`--parse-mode=json` uses `--json` for every command and reports an error
+if one lacks it, instead of switching to text; this makes the flag useful
+for checking what a cluster supports. In auto mode a command that rejects
+`--json` falls back to text, and node queries fall back from `scontrol`
+to `sinfo` when only `sinfo` is installed.
+
 ## WORKAROUNDs
 
 Every `WORKAROUND:` marker in the repository (Go, shell, Dockerfile, YAML)
@@ -165,3 +195,11 @@ from this section.
    agrees. Only reachable with `--parse-mode=json` on those releases.
    Rejected alternative: relying on squeue's default filter, which those
    releases' JSON output ignores.
+3. **sacct exits 0 with slurmdbd down** — `internal/slurm/client.go`
+   (`run`). Before 23.02, `sacct` prints its connection errors on stderr
+   and exits 0 with empty output when it cannot reach slurmdbd, which
+   would read as "no finished jobs". A successful `sacct` whose stderr
+   matches the accounting-unavailable patterns is treated as a failure.
+   Found by the standalone e2e suite replaying the 21.08 and 22.05
+   recordings. Rejected alternative: treating any stderr from sacct as
+   failure, which would break on harmless warnings.

@@ -10,7 +10,7 @@ FUZZTIME    ?= 10s
 COVER_FILE  ?= coverage.out
 GOLANGCI    ?= golangci-lint
 
-.PHONY: all build test test-race cover fuzz lint fmt fmt-check vet \
+.PHONY: all build test test-race cover fuzz e2e lint fmt fmt-check vet \
         license-check workarounds vuln tidy-check clean help
 
 all: lint test-race build
@@ -36,6 +36,10 @@ cover:
 fuzz:
 	FUZZTIME=$(FUZZTIME) ./scripts/fuzz.sh
 
+## e2e: standalone end-to-end tests (real binary, fake Slurm commands)
+e2e:
+	$(GO) test -tags e2e -race -count=1 ./test/e2e/
+
 ## lint: formatting, vet, golangci-lint, license headers
 lint: fmt-check vet license-check
 	$(GOLANGCI) run ./...
@@ -49,9 +53,10 @@ fmt-check:
 	@out="$$($(GOLANGCI) fmt --diff ./... 2>&1)"; \
 	if [ -n "$$out" ]; then echo "$$out"; echo "run 'make fmt'"; exit 1; fi
 
-## vet: go vet
+## vet: go vet (including the e2e-tagged tests)
 vet:
 	$(GO) vet ./...
+	$(GO) vet -tags e2e ./test/...
 
 ## license-check: every .go file must carry the MPL-2.0 header
 license-check:

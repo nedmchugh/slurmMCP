@@ -67,6 +67,9 @@ assert them.
   listing includes finished jobs and unlimited time limits are `null`;
   21.08's squeue leaves `user_name` empty. Auto mode therefore uses JSON
   only from 23.02 (see `minJSONVersion` in `internal/slurm/client.go`).
+- With slurmdbd stopped, `sacct` exits 0 on 21.08 and 22.05 (errors on
+  stderr, nothing on stdout) and 1 on 23.11 and 24.11. The client treats
+  the first case as a failure too.
 - `scancel` exits 0 silently for an unknown job ID on every release
   (`scancel-unknown-job`), so `cancel_job` checks the job first.
 - With the controller stopped, 21.08 and 22.05 fail name resolution
