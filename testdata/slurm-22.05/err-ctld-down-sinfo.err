@@ -1,0 +1,14 @@
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -4
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -3
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -2
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -1
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 0
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 1
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 2
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 3
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 4
+sinfo: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 5
+sinfo: error: get_addr_info: getaddrinfo() fAiled: Name or service not known
+sinfo: error: slurm_set_addr: Unable to resolve "slurmctld"
+sinfo: error: Unable to establish control machine address
+slurm_load_partitions: No error

@@ -1,0 +1,7 @@
+8|8|8|N/A|testuser|(null)|debug|PENDING|0:00|UNLIMITED|1|1|2026-12-18T03:15:35|N/A||Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions|weird | name
+9|9|9|N/A|testuser|(null)|debug|PENDING|0:00|UNLIMITED|1|1|2026-12-18T03:15:35|N/A||JobHeldUser|held
+4|4|4|N/A|testuser|(null)|debug|RUNNING|0:08|1-00:00:00|1|1|2026-12-18T03:15:33|2026-12-18T03:15:34|c1|None|sleeper
+5_1|6|5|1|testuser|(null)|debug|RUNNING|0:08|UNLIMITED|1|1|2026-12-18T03:15:33|2026-12-18T03:15:34|c1|None|array job
+5_2|7|5|2|testuser|(null)|debug|RUNNING|0:08|UNLIMITED|1|1|2026-12-18T03:15:33|2026-12-18T03:15:34|c1|None|array job
+5_3|5|5|3|testuser|(null)|debug|RUNNING|0:08|UNLIMITED|1|1|2026-12-18T03:15:33|2026-12-18T03:15:34|c1|None|array job
+10|10|10|N/A|testuser|(null)|long|PENDING|0:00|7-00:00:00|2|2|2026-12-18T03:15:35|N/A||Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions|two-nodes

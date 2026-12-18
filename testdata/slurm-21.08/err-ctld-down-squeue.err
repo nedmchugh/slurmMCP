@@ -1,0 +1,9 @@
+squeue: error: get_addr_info: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 1
+squeue: error: get_addr_info: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 2
+squeue: error: get_addr_info: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 3
+squeue: error: get_addr_info: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 4
+squeue: error: get_addr_info: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 5
+squeue: error: get_addr_info: getaddrinfo() fAiled: Name or service not known
+squeue: error: slurm_set_addr: Unable to resolve "slurmctld"
+squeue: error: Unable to establish control machine address
+slurm_load_jobs error: Inappropriate ioctl for device

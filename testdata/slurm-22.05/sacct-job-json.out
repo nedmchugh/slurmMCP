@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "plugin": {
+      "type": "openapi\/dbv0.0.38",
+      "name": "Slurm OpenAPI DB v0.0.38"
+    },
+    "Slurm": {
+      "version": {
+        "major": 22,
+        "micro": 8,
+        "minor": 5
+      },
+      "release": "22.05.8"
+    }
+  },
+  "errors": [
+  ],
+  "jobs": [
+    {
+      "account": null,
+      "comment": {
+        "administrator": null,
+        "job": null,
+        "system": null
+      },
+      "allocation_nodes": 1,
+      "array": {
+        "job_id": 0,
+        "limits": {
+          "max": {
+            "running": {
+              "tasks": 0
+            }
+          }
+        },
+        "task": null,
+        "task_id": null
+      },
+      "association": null,
+      "cluster": "testcluster",
+      "constraints": "",
+      "container": null,
+      "derived_exit_code": {
+        "status": "SUCCESS",
+        "return_code": 0
+      },
+      "time": {
+        "elapsed": 0,
+        "eligible": 1797564929,
+        "end": 1797564929,
+        "start": 1797564929,
+        "submission": 1797564929,
+        "suspended": 0,
+        "system": {
+          "seconds": 0,
+          "microseconds": 0
+        },
+        "limit": null,
+        "total": {
+          "seconds": 0,
+          "microseconds": 0
+        },
+        "user": {
+          "seconds": 0,
+          "microseconds": 0
+        }
+      },
+      "exit_code": {
+        "status": "SUCCESS",
+        "return_code": 0
+      },
+      "flags": [
+        "CLEAR_SCHEDULING",
+        "STARTED_ON_SCHEDULE"
+      ],
+      "group": "testuser",
+      "het": {
+        "job_id": 0,
+        "job_offset": null
+      },
+      "job_id": 2,
+      "name": "fails",
+      "mcs": {
+        "label": ""
+      },
+      "nodes": "c1",
+      "partition": "debug",
+      "priority": 4294901758,
+      "qos": "normal",
+      "required": {
+        "CPUs": 1,
+        "memory": 0
+      },
+      "kill_request_user": null,
+      "reservation": {
+        "id": 0,
+        "name": 0
+      },
+      "state": {
+        "current": "FAILED",
+        "reason": "None"
+      },
+      "steps": [
+      ],
+      "tres": {
+        "allocated": [
+          {
+            "type": "cpu",
+            "name": null,
+            "id": 1,
+            "count": 1
+          },
+          {
+            "type": "energy",
+            "name": null,
+            "id": 3,
+            "count": null
+          },
+          {
+            "type": "node",
+            "name": null,
+            "id": 4,
+            "count": 1
+          },
+          {
+            "type": "billing",
+            "name": null,
+            "id": 5,
+            "count": 1
+          }
+        ],
+        "requested": [
+          {
+            "type": "cpu",
+            "name": null,
+            "id": 1,
+            "count": 1
+          },
+          {
+            "type": "mem",
+            "name": null,
+            "id": 2,
+            "count": 1000
+          },
+          {
+            "type": "node",
+            "name": null,
+            "id": 4,
+            "count": 1
+          },
+          {
+            "type": "billing",
+            "name": null,
+            "id": 5,
+            "count": 1
+          }
+        ]
+      },
+      "user": null,
+      "wckey": {
+        "wckey": "",
+        "flags": [
+        ]
+      },
+      "working_directory": "\/work"
+    }
+  ]
+}

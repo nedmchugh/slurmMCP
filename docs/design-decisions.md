@@ -1,6 +1,8 @@
 # Design decisions
 
-Each significant decision, with the reasoning behind it.
+Each significant decision, with the reasoning behind it. Later phases add
+to this file; the WORKAROUND list at the end must stay complete (`make
+workarounds` checks it).
 
 ## MCP library: the official Go SDK
 
@@ -10,7 +12,114 @@ provides stdio and in-memory transports, typed tool handlers with JSON
 Schema generation and input validation, resource templates, and a client
 used by the tests. There was no reason to prefer a third-party library.
 
+## Real fixtures from containerised Slurm releases
+
+Parser fixtures are recorded from real Slurm (21.08, 22.05, 23.11, 24.11)
+running in containers built from distribution packages, by a script that
+drives each cluster through the same scenario. Recording rather than
+writing fixtures from documentation found several behaviours the
+documentation does not mention (see `testdata/README.md`), each of which
+changed the code: the JSON version threshold, the per-command fallback,
+the `scancel` pre-check and several stderr patterns.
+
+## JSON first, from Slurm 23.02
+
+JSON output is preferred because it is unambiguous, but auto mode uses it
+only from 23.02. `--json` exists from 21.08, but the recorded 21.08 and
+22.05 output (OpenAPI plugins v0.0.37/v0.0.38) loses information that the
+text output has (no user and wrong exit codes in sacct, null time limits,
+finished jobs in squeue's default listing), and their `scontrol` has no
+`--json`. 23.02 replaced those renderers with the data_parser plugins,
+whose output is complete in the 23.11 and 24.11 recordings. There was no
+packaged 23.02 to record, so 23.02 itself is untested; its data_parser
+(v0.0.39) has the same structure as 23.11's v0.0.40.
+
+`--parse-mode=json|text` overrides the choice.
+
+## Per-command fallback to text
+
+If a command rejects `--json` (stderr says the option or serializer is
+missing), that command switches to text mode for the rest of the process,
+and only that command: on 21.08 and 22.05 `squeue`, `sinfo` and `sacct`
+have `--json` but `scontrol` does not. Cluster health lists such commands.
+
+## `scontrol --json show nodes` for node listings in JSON mode
+
+`sinfo --json` changed shape between releases (a flat `nodes` array, later
+grouped `sinfo` records), while `scontrol --json show nodes` returns the
+same `nodes` array in every release that has it. Text mode uses
+`sinfo -N -o`, whose output is stable and documented.
+
+## Text formats: `|`-separated, free text last
+
+Text mode uses explicit `-o` formats with `|` between fields. The one
+field that may contain `|` itself (node reason, job name) is always the
+last, and lines are split with a field limit, so a `|` inside it cannot
+shift columns. The fixtures include a reason and a job name containing
+`|` to prove it.
+
+## Normalised node states
+
+Slurm reports node states as JSON arrays (`["IDLE","DRAIN"]`), compound
+strings (`IDLE+DRAIN`, `DOWN*`) or sinfo's long names (`drained`,
+`draining`, `idle~`). All are normalised to one base state (IDLE, MIXED,
+ALLOCATED, DOWN, ERROR, FUTURE, UNKNOWN) plus flags, so clients see the
+same value whatever the release or mode. sinfo's suffix characters become
+flags (`*` is NOT_RESPONDING). For `draining`, which does not say whether
+the node is fully or partly allocated, the CPU counts decide between
+ALLOCATED and MIXED.
+
+## A sanitised environment for Slurm commands
+
+Environment variables such as `SQUEUE_FORMAT`, `SQUEUE_USERS`,
+`SINFO_SORT`, `SACCT_FORMAT` and `SLURM_TIME_FORMAT` change what Slurm
+prints or selects, and `SCANCEL_INTERACTIVE` makes scancel prompt. They
+are removed from the commands' environment, and
+`SLURM_TIME_FORMAT=standard` is set so timestamps are ISO 8601. `SBATCH_*`
+variables are kept: they carry submission defaults a site or user wants.
+
+## Validation in the Slurm layer
+
+Inputs are validated where they become command-line arguments
+(`internal/slurm/validate.go`), so every caller is protected. Arguments
+never pass through a shell; validation additionally guarantees a value
+cannot be taken as an option, cannot add a `Key=value` pair to `scontrol
+update`, and contains no control characters. Options are passed as single
+`--name=value` arguments. The MCP layer publishes the same patterns in its
+JSON Schemas.
+
+## Commands run in their own process group
+
+Each command starts in a new process group; on timeout the whole group is
+killed with SIGKILL, and `WaitDelay` bounds how long the server waits for
+output pipes held open by anything that escaped the group. Captured
+output is capped (256 MiB per stream) so a runaway command cannot exhaust
+memory.
+
+## Cancel checks the job first
+
+`scancel` exits 0 without a message for a job ID that does not exist
+(recorded on every release), so `cancel_job` first looks the job up and
+reports "not found" or "already finished" itself.
+
 ## WORKAROUNDs
 
-None yet. Every `// WORKAROUND:` marker in the code must be listed here;
-`make workarounds` lists them and CI checks this file mentions each one.
+Every `WORKAROUND:` marker in the repository (Go, shell, Dockerfile, YAML)
+is listed here. `make workarounds` lists them and fails if one is missing
+from this section.
+
+1. **cgroup plugin in the test cluster** —
+   `deploy/test-cluster/entrypoint.sh`. slurmd 22.05 and later initialise
+   a cgroup plugin at startup even when no configured plugin uses cgroups,
+   and containers have neither systemd nor a writable cgroup tree. 24.05
+   and later accept `CgroupPlugin=disabled`; for 22.05 to 24.04 the
+   entrypoint names `cgroup/v1`, which loads without a v1 hierarchy and is
+   never used (`proctrack/linuxproc`, `task/none`). Rejected alternative:
+   privileged containers with a delegated cgroup tree, which would make
+   the test cluster harder to run (rootless Docker, CI runners).
+2. **finished jobs in old squeue JSON** — `internal/slurm/client.go`
+   (`ListJobs`). Before 23.02, `squeue --json` includes recently finished
+   jobs in its default listing; they are dropped so every mode and release
+   agrees. Only reachable with `--parse-mode=json` on those releases.
+   Rejected alternative: relying on squeue's default filter, which those
+   releases' JSON output ignores.

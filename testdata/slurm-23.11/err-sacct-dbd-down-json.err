@@ -1,0 +1,15 @@
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number -4
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number -3
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number -2
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number -1
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number 0
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number 1
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number 2
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number 3
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number 4
+sacct: error: xgetaddrinfo: getaddrinfo() failed: Name or service not known: No such file or directory, attempt number 5
+sacct: error: slurm_get_port: Address family '0' not supported
+sacct: error: Error connecting, bad data: family = 0, port = 0
+sacct: error: slurm_persist_conn_open_without_init: failed to open persistent connection to host:slurmdbd:6819: No such file or directory
+sacct: error: Sending PersistInit msg: No such file or directory
+sacct: error: Problem talking to the database: No such file or directory

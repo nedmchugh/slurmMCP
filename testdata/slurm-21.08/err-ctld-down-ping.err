@@ -1,0 +1,8 @@
+scontrol: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 1
+scontrol: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 2
+scontrol: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 3
+scontrol: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 4
+scontrol: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 5
+scontrol: error: get_addr_info: getaddrinfo() fAiled: Name or service not known
+scontrol: error: slurm_set_addr: Unable to resolve "slurmctld"
+scontrol: error: Unable to establish control machine address

@@ -1,0 +1,4 @@
+c1|debug|idle*|0/4/0/4|1000|18568|0.64|c1|c1|(null)|(null)|Unknown|Unknown|none
+c1|long|idle*|0/4/0/4|1000|18568|0.64|c1|c1|(null)|(null)|Unknown|Unknown|none
+c2|debug|down*|0/0/4/4|1000|N/A|0.00|c2|127.0.0.2|(null)|(null)|root|2026-12-18T03:30:17|slurmd not running | test
+c2|long|down*|0/0/4/4|1000|N/A|0.00|c2|127.0.0.2|(null)|(null)|root|2026-12-18T03:30:17|slurmd not running | test

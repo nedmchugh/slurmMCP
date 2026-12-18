@@ -1,0 +1,56 @@
+# Captured 2026-12-18T03:30:17Z from ubuntu:24.04 by deploy/test-cluster/capture-fixtures.sh
+version                      rc=0   sinfo --version
+jobs: ok=1 fail=2 cancelled=3 running=4 array=5 weird=8 held=9 twonode=10
+ping                         rc=0   scontrol ping
+nodes-json                   rc=0   scontrol --json show nodes
+nodes-text                   rc=0   sinfo -N -h -o %N|%R|%T|%C|%m|%e|%O|%n|%o|%f|%G|%u|%H|%E
+node-c1-json                 rc=0   scontrol --json show node c1
+node-c1-text                 rc=0   sinfo -N -h -n c1 -o %N|%R|%T|%C|%m|%e|%O|%n|%o|%f|%G|%u|%H|%E
+node-c2-json                 rc=0   scontrol --json show node c2
+node-c2-text                 rc=0   sinfo -N -h -n c2 -o %N|%R|%T|%C|%m|%e|%O|%n|%o|%f|%G|%u|%H|%E
+sinfo-json                   rc=0   sinfo --json
+jobs-json                    rc=0   squeue --json --all
+jobs-text                    rc=0   squeue -h --all -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+jobs-user-text               rc=0   squeue -h --all -u testuser -p debug -t RUNNING -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+job-running-json             rc=0   squeue --json --all -j 4
+job-running-text             rc=0   squeue -h --all -j 4 -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+job-arraytask-json           rc=0   squeue --json --all -j 5_2
+job-arraytask-text           rc=0   squeue -h --all -j 5_2 -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+job-pending-json             rc=0   squeue --json --all -j 8
+job-pending-text             rc=0   squeue -h --all -j 8 -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+scontrol-job-json            rc=0   scontrol --json show job 4
+sacct-json                   rc=0   sacct --json -a -X -S 2026-12-16T19:30:29
+sacct-text                   rc=0   sacct -n -P -X -a -S 2026-12-16T19:30:29 -o JobID,JobIDRaw,User,Account,Partition,State,ExitCode,Elapsed,ElapsedRaw,Timelimit,NNodes,NCPUS,NodeList,Submit,Start,End,Reason,JobName
+sacct-job-json               rc=0   sacct --json -X -j 2
+sacct-job-text               rc=0   sacct -n -P -X -j 2 -o JobID,JobIDRaw,User,Account,Partition,State,ExitCode,Elapsed,ElapsedRaw,Timelimit,NNodes,NCPUS,NodeList,Submit,Start,End,Reason,JobName
+sacct-health                 rc=0   sacct -n -P -X -a -S now -E now -o JobID
+err-squeue-badjob            rc=1   squeue -h -j 999999 -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+err-squeue-badjob-json       rc=1   squeue --json -j 999999
+err-sacct-badjob             rc=0   sacct -n -P -X -j 999999 -o JobID,JobIDRaw,User,Account,Partition,State,ExitCode,Elapsed,ElapsedRaw,Timelimit,NNodes,NCPUS,NodeList,Submit,Start,End,Reason,JobName
+err-scontrol-badnode         rc=0   scontrol --json show node nosuch
+err-sinfo-badnode            rc=0   sinfo -N -h -n nosuch -o %N|%R|%T|%C|%m|%e|%O|%n|%o|%f|%G|%u|%H|%E
+scancel-unknown-job          rc=0   scancel 999999
+err-sbatch-badpart           rc=1   runuser -u testuser -- bash -c cd /work && sbatch --parsable -p nosuch --wrap true
+err-drain-perm               rc=1   runuser -u testuser -- scontrol update NodeName=c1 State=DRAIN Reason=test
+err-update-badnode           rc=1   scontrol update NodeName=nosuch State=RESUME
+sbatch-ok                    rc=0   runuser -u testuser -- bash -c cd /work && sbatch --parsable -J fixture --wrap true
+scancel-ok                   rc=0   scancel 9
+resume-ok                    rc=0   scontrol update NodeName=c1 State=RESUME
+nodes-drained-json           rc=0   scontrol --json show nodes
+nodes-drained-text           rc=0   sinfo -N -h -o %N|%R|%T|%C|%m|%e|%O|%n|%o|%f|%G|%u|%H|%E
+nodes-idle-json              rc=0   scontrol --json show nodes
+nodes-idle-text              rc=0   sinfo -N -h -o %N|%R|%T|%C|%m|%e|%O|%n|%o|%f|%G|%u|%H|%E
+jobs-empty-json              rc=0   squeue --json --all
+jobs-empty-text              rc=0   squeue -h --all -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+err-sacct-dbd-down           rc=1   sacct -n -P -X -a -S 2026-12-16T19:30:29 -o JobID,JobIDRaw,User,Account,Partition,State,ExitCode,Elapsed,ElapsedRaw,Timelimit,NNodes,NCPUS,NodeList,Submit,Start,End,Reason,JobName
+err-sacct-dbd-down-json      rc=1   sacct --json -a -X -S 2026-12-16T19:30:29
+err-ctld-hung-squeue         rc=1   squeue -h -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+err-ctld-hung-squeue-json    rc=1   squeue --json
+err-ctld-hung-sinfo          rc=1   sinfo -N -h -o %N|%R|%T|%C|%m|%e|%O|%n|%o|%f|%G|%u|%H|%E
+err-ctld-hung-ping           rc=1   scontrol ping
+err-ctld-hung-scontrol-json  rc=1   scontrol --json show nodes
+err-ctld-down-squeue         rc=1   squeue -h -o %i|%A|%F|%K|%u|%a|%P|%T|%M|%l|%D|%C|%V|%S|%N|%r|%j
+err-ctld-down-squeue-json    rc=1   squeue --json
+err-ctld-down-sinfo          rc=1   sinfo -N -h -o %N|%R|%T|%C|%m|%e|%O|%n|%o|%f|%G|%u|%H|%E
+err-ctld-down-ping           rc=1   scontrol ping
+err-ctld-down-scontrol-json  rc=1   scontrol --json show nodes

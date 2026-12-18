@@ -1,0 +1,32 @@
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -4
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -3
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -2
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -1
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 0
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 1
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 2
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 3
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 4
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 5
+sacct: error: get_addr_info: getaddrinfo() fAiled: Name or service not known
+sacct: error: slurm_set_addr: Unable to resolve "slurmdbd"
+sacct: error: slurm_get_port: Address family '0' not supported
+sacct: error: Error connecting, bad data: family = 0, port = 0
+sacct: error: slurm_persist_conn_open_without_init: failed to open persistent connection to host:slurmdbd:6819: No error
+sacct: error: Sending PersistInit msg: No error
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -4
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -3
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -2
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number -1
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 0
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 1
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 2
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 3
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 4
+sacct: error: get_addr_info: getaddrinfo() failed: Name or service not known: No error, attempt number 5
+sacct: error: get_addr_info: getaddrinfo() fAiled: Name or service not known
+sacct: error: slurm_set_addr: Unable to resolve "slurmdbd"
+sacct: error: slurm_get_port: Address family '0' not supported
+sacct: error: Error connecting, bad data: family = 0, port = 0
+sacct: error: Sending PersistInit msg: No error
+sacct: error: DBD_GET_JOBS_COND failure: Unspecified error

@@ -39,13 +39,13 @@ linters:
     gocritic:
       enabled-tags: [diagnostic, style, performance]
       disabled-checks:
-        - hugeParam # small model structs are passed by value for clarity
+        - hugeParam # model structs are passed by value for clarity
+        - rangeValCopy # same reason as hugeParam; lists are small
+        - regexpSimplify # [0-9] is kept so patterns read the same in Go and in the published JSON Schemas
         - unnamedResult
     gosec:
       excludes:
         - G204 # subprocess with variable args is the point of this program; values are validated and never pass through a shell
-    misspell:
-      locale: US
     nolintlint:
       require-explanation: true
       require-specific: true
@@ -67,8 +67,9 @@ linters:
       # The fake Slurm binaries emulate Slurm commands, which print to stdout.
       - path: ^test/fakeslurm/
         linters: [forbidigo]
+      # Tests may print; the test helper process stands in for Slurm commands.
       - path: _test\.go
-        linters: [gosec, noctx]
+        linters: [gosec, noctx, forbidigo]
 
 formatters:
   enable:

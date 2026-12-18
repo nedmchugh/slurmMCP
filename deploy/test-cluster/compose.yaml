@@ -1,0 +1,75 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+#
+# FOR TESTING ONLY: single compute node Slurm cluster with a fixed munge key
+# and default passwords. See README.md.
+#
+#   docker compose up -d --build --wait
+#   ./smoke-test.sh
+
+x-slurm: &slurm
+  build:
+    context: .
+    args:
+      BASE_IMAGE: ${SLURM_BASE_IMAGE:-debian:trixie}
+  image: slurm-mcp-test-cluster:${SLURM_IMAGE_TAG:-trixie}
+  environment:
+    TEST_CLUSTER_EXTRA_NODES: ${TEST_CLUSTER_EXTRA_NODES:-0}
+  restart: unless-stopped
+
+services:
+  mariadb:
+    image: mariadb:11
+    command: ["--innodb-lock-wait-timeout=900"]
+    environment:
+      MARIADB_ROOT_PASSWORD: password
+      MARIADB_DATABASE: slurm_acct_db
+      MARIADB_USER: slurm
+      MARIADB_PASSWORD: password
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  slurmdbd:
+    <<: *slurm
+    hostname: slurmdbd
+    command: ["slurmdbd"]
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6819"]
+      interval: 2s
+      retries: 90
+
+  slurmctld:
+    <<: *slurm
+    hostname: slurmctld
+    command: ["slurmctld"]
+    depends_on:
+      slurmdbd:
+        condition: service_healthy
+    volumes:
+      - work:/work
+    healthcheck:
+      test: ["CMD", "scontrol", "ping"]
+      interval: 2s
+      retries: 90
+
+  c1:
+    <<: *slurm
+    hostname: c1
+    command: ["slurmd"]
+    depends_on:
+      slurmctld:
+        condition: service_healthy
+    volumes:
+      - work:/work
+
+volumes:
+  # Shared job working directory, so job output written on c1 is visible
+  # where jobs are submitted (slurmctld).
+  work:

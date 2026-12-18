@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "plugin": {
+      "type": "openapi\/dbv0.0.38",
+      "name": "Slurm OpenAPI DB v0.0.38"
+    },
+    "Slurm": {
+      "version": {
+        "major": 22,
+        "micro": 8,
+        "minor": 5
+      },
+      "release": "22.05.8"
+    }
+  },
+  "errors": [
+    {
+      "description": "Unknown error with query",
+      "error_number": 9000,
+      "error": "Query empty or not RFC7320 compliant",
+      "source": "slurmdb_jobs_get"
+    }
+  ],
+  "jobs": [
+  ]
+}

@@ -8,7 +8,7 @@ interrupted build can be resumed from the first unchecked item.
 
 - [x] Phase 1: repo skeleton, licence check, linter, ci.yml, codeql.yml,
       minimal stdio server, this plan
-- [ ] Phase 2: Slurm layer (Executor, models, JSON and text parsers, fixtures,
+- [x] Phase 2: Slurm layer (Executor, models, JSON and text parsers, fixtures,
       error mapping, version detection) with unit and fuzz tests
 - [ ] Phase 3: MCP tools and resources, input validation, safety flags,
       handler tests
@@ -138,6 +138,12 @@ partition, permission denied, parse failure, generic command failure.
 
 Real output is captured from Slurm running in containers (one image per
 distribution release, giving different Slurm versions) by
-`deploy/test-cluster/capture-fixtures.sh`. Where real output for an older
-version can't be produced, fixtures are built from the official
-documentation and marked as such in `testdata/README.md`.
+`deploy/test-cluster/capture-fixtures.sh`. Four releases are recorded:
+21.08, 22.05, 23.11 and 24.11 (see `testdata/README.md`). The container
+cluster in `deploy/test-cluster/` was therefore started in phase 2, for
+fixture capture; phase 5 finishes it (README, smoke test, live e2e).
+
+Phase 2 changed two plan decisions, based on the recordings: auto mode uses
+JSON only from Slurm 23.02 (earlier JSON output loses data), and the
+JSON-to-text fallback is per command (scontrol lacks --json before 23.02
+while the other commands have it).

@@ -1,0 +1,9 @@
+1|1|testuser||debug|COMPLETED|0:0|00:00:00|0|UNLIMITED|1|1|c1|2026-12-18T03:35:28|2026-12-18T03:35:29|2026-12-18T03:35:29|None|ok
+2|2|testuser||debug|FAILED|3:0|00:00:00|0|UNLIMITED|1|1|c1|2026-12-18T03:35:29|2026-12-18T03:35:29|2026-12-18T03:35:29|None|fails
+3|3|testuser||debug|CANCELLED by 0|0:0|00:00:00|0|UNLIMITED|1|1|c1|2026-12-18T03:35:29|2026-12-18T03:35:29|2026-12-18T03:35:29|None|cancelme
+4|4|testuser||debug|RUNNING|0:0|00:00:11|11|1-00:00:00|1|1|c1|2026-12-18T03:35:30|2026-12-18T03:35:32|Unknown|None|sleeper
+5_1|6|testuser||debug|RUNNING|0:0|00:00:11|11|UNLIMITED|1|1|c1|2026-12-18T03:35:30|2026-12-18T03:35:32|Unknown|None|array job
+5_2|7|testuser||debug|RUNNING|0:0|00:00:11|11|UNLIMITED|1|1|c1|2026-12-18T03:35:30|2026-12-18T03:35:32|Unknown|None|array job
+5_3|5|testuser||debug|RUNNING|0:0|00:00:11|11|UNLIMITED|1|1|c1|2026-12-18T03:35:30|2026-12-18T03:35:32|Unknown|None|array job
+8|8|testuser||debug|PENDING|0:0|00:00:00|0|Partition_Limit|1|1|None assigned|2026-12-18T03:35:33|Unknown|Unknown|None|weird | name
+10|10|testuser||long|PENDING|0:0|00:00:00|0|Partition_Limit|2|2|None assigned|2026-12-18T03:35:34|Unknown|Unknown|ReqNodeNotAvail|two-nodes
