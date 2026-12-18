@@ -10,7 +10,8 @@ FUZZTIME    ?= 10s
 COVER_FILE  ?= coverage.out
 GOLANGCI    ?= golangci-lint
 
-.PHONY: all build test test-race cover fuzz e2e lint fmt fmt-check vet \
+.PHONY: all build test test-race cover fuzz e2e e2e-live e2e-live-cluster \
+        cluster-up cluster-down cluster-smoke lint fmt fmt-check vet \
         license-check workarounds vuln tidy-check clean help
 
 all: lint test-race build
@@ -39,6 +40,27 @@ fuzz:
 ## e2e: standalone end-to-end tests (real binary, fake Slurm commands)
 e2e:
 	$(GO) test -tags e2e -race -count=1 ./test/e2e/
+
+## e2e-live: end-to-end tests against the real Slurm commands on this machine
+##           (set SLURM_MCP_E2E_PARTITION, SLURM_MCP_E2E_NODE, ... to enable more)
+e2e-live:
+	SLURM_MCP_E2E_LIVE=1 $(GO) test -tags e2e -count=1 -v -run '^TestLive' ./test/e2e/
+
+## e2e-live-cluster: start the test cluster and run the live suite in it
+e2e-live-cluster:
+	./deploy/test-cluster/run-live-e2e.sh
+
+## cluster-up: start the single-node test cluster (FOR TESTING ONLY)
+cluster-up:
+	cd deploy/test-cluster && docker compose up -d --build --wait
+
+## cluster-smoke: check the test cluster runs jobs
+cluster-smoke:
+	./deploy/test-cluster/smoke-test.sh
+
+## cluster-down: stop the test cluster and delete its data
+cluster-down:
+	cd deploy/test-cluster && docker compose down -v
 
 ## lint: formatting, vet, golangci-lint, license headers
 lint: fmt-check vet license-check

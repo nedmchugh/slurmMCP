@@ -1,0 +1,4 @@
+# Custom labels of self-hosted runners used by the workflows.
+self-hosted-runner:
+  labels:
+    - slurm # a runner on a Slurm login node; see docs/testing.md

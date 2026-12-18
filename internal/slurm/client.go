@@ -213,9 +213,15 @@ func (c *Client) run(ctx context.Context, cmd Command, op string) (Result, error
 	}
 	start := time.Now()
 	res, err := c.exec.Run(ctx, cmd)
-	c.logger.Debug("slurm command",
-		"command", cmd.Name, "args", cmd.Args, "exit_code", res.ExitCode,
-		"duration", time.Since(start).Round(time.Millisecond), "error", err)
+	attrs := []any{"command", cmd.Name, "args", cmd.Args, "exit_code", res.ExitCode,
+		"duration", time.Since(start).Round(time.Millisecond)}
+	if err != nil {
+		attrs = append(attrs, "error", err)
+	}
+	if res.ExitCode != 0 || err != nil {
+		attrs = append(attrs, "stderr", stderrExcerpt(res.Stderr))
+	}
+	c.logger.Debug("slurm command", attrs...)
 	if err != nil {
 		return res, err
 	}

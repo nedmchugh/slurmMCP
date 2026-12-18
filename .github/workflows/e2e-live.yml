@@ -1,0 +1,84 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Live end-to-end tests, run by hand (Actions > e2e-live > Run workflow).
+#
+# target: test-cluster  starts the container cluster from deploy/test-cluster
+#                       on a GitHub-hosted runner and runs the whole live
+#                       suite in it, including job and node admin tests.
+# target: self-hosted   runs the live suite on a self-hosted runner attached
+#                       to a real cluster. See docs/testing.md for the runner
+#                       labels and the repository variables it reads.
+name: e2e-live
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to run
+        type: choice
+        options: [test-cluster, self-hosted]
+        default: test-cluster
+      slurm_image:
+        description: "test-cluster only: base image, which selects the Slurm release"
+        type: choice
+        options:
+          - debian:trixie   # Slurm 24.11
+          - ubuntu:24.04    # Slurm 23.11
+          - debian:bookworm # Slurm 22.05
+          - ubuntu:22.04    # Slurm 21.08
+        default: debian:trixie
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION: "1.27.x"
+
+jobs:
+  test-cluster:
+    name: live e2e (test cluster, ${{ inputs.slurm_image }})
+    if: inputs.target == 'test-cluster'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          check-latest: true
+      - name: start the cluster and run the live suite
+        env:
+          SLURM_BASE_IMAGE: ${{ inputs.slurm_image }}
+        run: |
+          SLURM_IMAGE_TAG="$(printf '%s' "$SLURM_BASE_IMAGE" | tr ':.' '--')"
+          export SLURM_IMAGE_TAG
+          ./deploy/test-cluster/run-live-e2e.sh
+
+  self-hosted:
+    name: live e2e (self-hosted cluster)
+    if: inputs.target == 'self-hosted'
+    runs-on: [self-hosted, linux, slurm]
+    timeout-minutes: 45
+    # Settings come from repository variables (Settings > Secrets and
+    # variables > Actions > Variables). Leave a variable unset to skip the
+    # tests it enables.
+    env:
+      SLURM_MCP_E2E_LIVE: "1"
+      SLURM_MCP_E2E_PARTITION: ${{ vars.SLURM_MCP_E2E_PARTITION }}
+      SLURM_MCP_E2E_NODE: ${{ vars.SLURM_MCP_E2E_NODE }}
+      SLURM_MCP_E2E_ALLOW_NODE_ADMIN: ${{ vars.SLURM_MCP_E2E_ALLOW_NODE_ADMIN }}
+      SLURM_MCP_E2E_ARGS: ${{ vars.SLURM_MCP_E2E_ARGS }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          check-latest: true
+      - name: run the live suite against this machine's Slurm
+        run: make e2e-live
