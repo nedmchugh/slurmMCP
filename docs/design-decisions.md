@@ -102,6 +102,48 @@ memory.
 (recorded on every release), so `cancel_job` first looks the job up and
 reports "not found" or "already finished" itself.
 
+## Tool results: summary, JSON and structured content
+
+Every tool returns a typed object as structured content (with an output
+schema generated from the Go type) and two text blocks: a one-line
+summary that names what usually matters (problem nodes, pending reasons,
+warnings) and the same JSON as the structured content, for clients that
+ignore structured content. List outputs are always arrays, never null.
+
+## Failures are tool results, not protocol errors
+
+A Slurm failure (unreachable controller, permission denied, unknown job,
+...) is returned as a tool result with `isError` set and a message that
+says what failed and why, including an excerpt of Slurm's stderr, so the
+model can read it and react. Protocol errors are reserved for protocol
+problems: unknown tools, and resources that do not exist (the
+resource-not-found error, also used for malformed identifiers in resource
+URIs).
+
+## Hand-written input schemas
+
+Input schemas are written out in `internal/mcpserver/schema.go` rather than
+derived from the input structs, so they carry the validation patterns,
+enums, bounds and `additionalProperties: false`. The SDK rejects
+non-conforming calls before a handler runs; the Slurm layer validates
+again, and a test checks the two agree. Patterns use only syntax common to
+Go's RE2 and ECMA-262. State enums accept upper and lower case.
+
+## Disabled tools are not registered
+
+`--read-only` leaves out `submit_job`, `cancel_job`, `drain_node` and
+`resume_node`; node administration additionally needs
+`--allow-node-admin`. Unregistered tools cannot be called and do not
+clutter the model's tool list, and the server instructions say which are
+disabled. `--read-only` wins if both flags are given.
+
+## Resources mirror the read-only tools
+
+`slurm://cluster`, `slurm://nodes`, `slurm://nodes/{name}`, `slurm://jobs`
+and `slurm://jobs/{id}` return the same JSON as `cluster_health`,
+`list_nodes`, `get_node`, `list_jobs` and `get_job_status`, for clients
+that attach context through resources rather than tool calls.
+
 ## WORKAROUNDs
 
 Every `WORKAROUND:` marker in the repository (Go, shell, Dockerfile, YAML)

@@ -10,7 +10,7 @@ interrupted build can be resumed from the first unchecked item.
       minimal stdio server, this plan
 - [x] Phase 2: Slurm layer (Executor, models, JSON and text parsers, fixtures,
       error mapping, version detection) with unit and fuzz tests
-- [ ] Phase 3: MCP tools and resources, input validation, safety flags,
+- [x] Phase 3: MCP tools and resources, input validation, safety flags,
       handler tests
 - [ ] Phase 4: fake Slurm binaries and standalone e2e suite (all degradation
       scenarios)

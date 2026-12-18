@@ -23,17 +23,19 @@ import (
 
 	"github.com/OWNER/slurm-mcp/internal/config"
 	"github.com/OWNER/slurm-mcp/internal/mcpserver"
+	"github.com/OWNER/slurm-mcp/internal/slurm"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".
 var version = ""
 
 func main() {
-	os.Exit(run(os.Args[1:], os.Getenv, os.Stderr))
+	os.Exit(run(os.Args[1:], os.Getenv, os.Stderr, os.Environ()))
 }
 
 // run is main without the process exit, so the startup path can be tested.
-func run(args []string, getenv func(string) string, stderr io.Writer) int {
+// environ is the environment passed on (sanitised) to Slurm commands.
+func run(args []string, getenv func(string) string, stderr io.Writer, environ []string) int {
 	cfg, err := config.Load(args, getenv, stderr)
 	if errors.Is(err, config.ErrHelp) {
 		return 0
@@ -60,13 +62,52 @@ func run(args []string, getenv func(string) string, stderr io.Writer) int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	server := mcpserver.New(mcpserver.Options{Version: buildVersion(), Logger: logger})
+	client := newSlurmClient(ctx, cfg, logger, environ)
+	server := mcpserver.New(mcpserver.Options{
+		Version:        buildVersion(),
+		Logger:         logger,
+		Client:         client,
+		ReadOnly:       cfg.ReadOnly,
+		AllowNodeAdmin: cfg.AllowNodeAdmin,
+	})
 	if err := server.Run(ctx, &mcp.StdioTransport{}); err != nil && !errors.Is(err, context.Canceled) {
 		logger.Error("server stopped", "error", err)
 		return 1
 	}
 	logger.Info("server stopped")
 	return 0
+}
+
+// newSlurmClient finds the Slurm commands and detects the Slurm version.
+// Missing commands and an undetectable version are logged, not fatal: the
+// tools that need them report the problem, and cluster_health shows it.
+func newSlurmClient(ctx context.Context, cfg config.Config, logger *slog.Logger, environ []string) *slurm.Client {
+	bins := slurm.DiscoverBinaries(cfg.SlurmBinDir)
+	var missing []string
+	for _, info := range bins.Info() {
+		if info.Found {
+			logger.Debug("found Slurm command", "command", info.Name, "path", info.Path)
+		} else {
+			missing = append(missing, info.Name)
+		}
+	}
+	if len(missing) > 0 {
+		logger.Warn("Slurm commands not found; the tools that need them are unavailable",
+			"missing", missing, "slurm_bin_dir", cfg.SlurmBinDir)
+	}
+
+	client := slurm.New(slurm.Options{
+		Executor: &slurm.ExecRunner{
+			Binaries: bins,
+			Timeout:  cfg.Timeout,
+			Env:      slurm.SanitizeEnv(environ),
+		},
+		Binaries:  bins,
+		Logger:    logger,
+		ParseMode: cfg.ParseMode,
+	})
+	client.Detect(ctx) // logs the version and parsing mode chosen
+	return client
 }
 
 // buildVersion returns the ldflags version, else the module version recorded
