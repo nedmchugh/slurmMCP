@@ -1,0 +1,78 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+GO          ?= go
+BIN_DIR     ?= bin
+VERSION     ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+LDFLAGS     := -s -w -X main.version=$(VERSION)
+FUZZTIME    ?= 10s
+COVER_FILE  ?= coverage.out
+GOLANGCI    ?= golangci-lint
+
+.PHONY: all build test test-race cover fuzz lint fmt fmt-check vet \
+        license-check workarounds vuln tidy-check clean help
+
+all: lint test-race build
+
+## build: compile bin/slurm-mcp
+build:
+	CGO_ENABLED=0 $(GO) build -trimpath -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/slurm-mcp ./cmd/slurm-mcp
+
+## test: unit tests
+test:
+	$(GO) test ./...
+
+## test-race: unit tests with the race detector
+test-race:
+	$(GO) test -race ./...
+
+## cover: unit tests with coverage of internal/ (writes $(COVER_FILE))
+cover:
+	$(GO) test -race -covermode=atomic -coverpkg=./internal/... -coverprofile=$(COVER_FILE) ./...
+	$(GO) tool cover -func=$(COVER_FILE) | tail -n 1
+
+## fuzz: run every fuzz target briefly (FUZZTIME=10s)
+fuzz:
+	FUZZTIME=$(FUZZTIME) ./scripts/fuzz.sh
+
+## lint: formatting, vet, golangci-lint, license headers
+lint: fmt-check vet license-check
+	$(GOLANGCI) run ./...
+
+## fmt: rewrite sources with gofmt and goimports
+fmt:
+	$(GOLANGCI) fmt ./...
+
+## fmt-check: fail if any file needs gofmt/goimports
+fmt-check:
+	@out="$$($(GOLANGCI) fmt --diff ./... 2>&1)"; \
+	if [ -n "$$out" ]; then echo "$$out"; echo "run 'make fmt'"; exit 1; fi
+
+## vet: go vet
+vet:
+	$(GO) vet ./...
+
+## license-check: every .go file must carry the MPL-2.0 header
+license-check:
+	./scripts/check-license-headers.sh
+
+## workarounds: list every WORKAROUND marker and check the docs list them
+workarounds:
+	./scripts/list-workarounds.sh --check
+
+## vuln: govulncheck
+vuln:
+	govulncheck ./...
+
+## tidy-check: fail if go.mod/go.sum are not tidy
+tidy-check:
+	$(GO) mod tidy -diff
+
+## clean: remove build outputs
+clean:
+	rm -rf -- ./$(BIN_DIR) ./$(COVER_FILE)
+
+## help: list targets
+help:
+	@grep -E '^## ' $(MAKEFILE_LIST) | sed 's/^## //'

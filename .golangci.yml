@@ -1,0 +1,80 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+version: "2"
+
+run:
+  build-tags:
+    - e2e
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose
+    - contextcheck
+    - errname
+    - errorlint
+    - forbidigo
+    - gocritic
+    - gosec
+    - misspell
+    - nolintlint
+    - noctx
+    - revive
+    - unconvert
+    - unparam
+    - usestdlibvars
+  settings:
+    forbidigo:
+      # stdout carries the MCP protocol: nothing else may write to it.
+      forbid:
+        - pattern: ^fmt\.Print(f|ln)?$
+          msg: stdout is reserved for the MCP protocol; log to stderr with slog
+        - pattern: ^os\.Stdout$
+          msg: stdout is reserved for the MCP protocol; log to stderr with slog
+        - pattern: ^(print|println)$
+          msg: use slog
+      analyze-types: true
+    gocritic:
+      enabled-tags: [diagnostic, style, performance]
+      disabled-checks:
+        - hugeParam # small model structs are passed by value for clarity
+        - unnamedResult
+    gosec:
+      excludes:
+        - G204 # subprocess with variable args is the point of this program; values are validated and never pass through a shell
+    misspell:
+      locale: US
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+        - name: var-naming
+        - name: indent-error-flow
+        - name: error-strings
+        - name: error-return
+        - name: errorf
+        - name: context-as-argument
+  exclusions:
+    generated: strict
+    presets:
+      - std-error-handling
+    rules:
+      # The fake Slurm binaries emulate Slurm commands, which print to stdout.
+      - path: ^test/fakeslurm/
+        linters: [forbidigo]
+      - path: _test\.go
+        linters: [gosec, noctx]
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/OWNER/slurm-mcp
