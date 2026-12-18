@@ -45,4 +45,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   e2e, govulncheck, builds), CodeQL, a manual live e2e workflow, and
   GoReleaser-based releases for linux/amd64 and linux/arm64.
 
-[Unreleased]: https://github.com/OWNER/slurm-mcp/commits/main
+[Unreleased]: https://github.com/nedmchugh/slurmMCP/commits/main

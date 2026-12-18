@@ -21,9 +21,9 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/OWNER/slurm-mcp/internal/config"
-	"github.com/OWNER/slurm-mcp/internal/mcpserver"
-	"github.com/OWNER/slurm-mcp/internal/slurm"
+	"github.com/nedmchugh/slurmMCP/internal/config"
+	"github.com/nedmchugh/slurmMCP/internal/mcpserver"
+	"github.com/nedmchugh/slurmMCP/internal/slurm"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".

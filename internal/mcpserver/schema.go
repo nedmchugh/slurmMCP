@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/jsonschema-go/jsonschema"
 
-	"github.com/OWNER/slurm-mcp/internal/slurm"
+	"github.com/nedmchugh/slurmMCP/internal/slurm"
 )
 
 // Input schemas are written out by hand rather than derived from the input

@@ -5,7 +5,7 @@
 Please **don't report security problems in public issues.**
 
 Report them privately through GitHub's
-[private vulnerability reporting](https://github.com/OWNER/slurm-mcp/security/advisories/new)
+[private vulnerability reporting](https://github.com/nedmchugh/slurmMCP/security/advisories/new)
 (the **Security** tab, then **Report a vulnerability**). Include:
 
 - what an attacker can do;

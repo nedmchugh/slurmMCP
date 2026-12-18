@@ -15,8 +15,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/OWNER/slurm-mcp/internal/config"
-	"github.com/OWNER/slurm-mcp/internal/slurm"
+	"github.com/nedmchugh/slurmMCP/internal/config"
+	"github.com/nedmchugh/slurmMCP/internal/slurm"
 )
 
 func noEnv(string) string { return "" }

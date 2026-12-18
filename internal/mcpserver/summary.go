@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/OWNER/slurm-mcp/internal/slurm"
+	"github.com/nedmchugh/slurmMCP/internal/slurm"
 )
 
 // The summaries are short, human-readable one-liners that precede the JSON

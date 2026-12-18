@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/OWNER/slurm-mcp/internal/slurm"
+	"github.com/nedmchugh/slurmMCP/internal/slurm"
 )
 
 // TestSchemaRejectsBadInput checks that the input schemas stop invalid and

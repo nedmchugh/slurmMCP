@@ -79,4 +79,4 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/OWNER/slurm-mcp
+        - github.com/nedmchugh/slurmMCP

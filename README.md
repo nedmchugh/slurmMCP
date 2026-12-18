@@ -15,10 +15,6 @@ of the user who runs it.
 It is a single static Go binary. It speaks MCP over stdio and needs no
 daemon, database or network port.
 
-> **Module path:** this repository uses the placeholder module path
-> `github.com/OWNER/slurm-mcp`. Replace `OWNER` (in `go.mod`, imports,
-> `.golangci.yml`, `.github/` and docs) once the repository has been created.
-
 ## What it provides
 
 | Tool | What it does |
@@ -80,13 +76,13 @@ install -m 0755 slurm-mcp ~/.local/bin/
 **With Go** (the version in `go.mod` or later):
 
 ```sh
-go install github.com/OWNER/slurm-mcp/cmd/slurm-mcp@latest
+go install github.com/nedmchugh/slurmMCP/cmd/slurm-mcp@latest
 ```
 
 **From source:**
 
 ```sh
-git clone https://github.com/OWNER/slurm-mcp && cd slurm-mcp
+git clone https://github.com/nedmchugh/slurmMCP && cd slurmMCP
 make build        # writes bin/slurm-mcp (static, CGO_ENABLED=0)
 ```
 

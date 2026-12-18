@@ -1,4 +1,4 @@
-module github.com/OWNER/slurm-mcp
+module github.com/nedmchugh/slurmMCP
 
 go 1.27.0
 
