@@ -1,0 +1,50 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Release builds, run by .github/workflows/release.yml on version tags.
+# Check locally with: goreleaser check && goreleaser release --snapshot --clean
+version: 2
+
+project_name: slurm-mcp
+
+before:
+  hooks:
+    - go mod verify
+
+builds:
+  - id: slurm-mcp
+    main: ./cmd/slurm-mcp
+    binary: slurm-mcp
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: slurm-mcp
+    formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - CHANGELOG.md
+      - SECURITY.md
+      - docs/tools.md
+
+checksum:
+  name_template: "{{ .ProjectName }}_{{ .Version }}_checksums.txt"
+  algorithm: sha256
+
+changelog:
+  # Release notes come from CHANGELOG.md; see release.yml.
+  disable: true
+
+release:
+  draft: false
+  prerelease: auto

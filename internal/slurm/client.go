@@ -241,8 +241,9 @@ func (c *Client) run(ctx context.Context, cmd Command, op string) (Result, error
 }
 
 // query runs the command for the current mode and parses its output. In
-// JSON mode, a command that turns out to lack --json is retried in text
-// mode, and stays in text mode afterwards.
+// auto mode, a command that turns out to lack --json is retried in text
+// mode and stays in text mode afterwards; a forced --parse-mode never
+// falls back.
 func (c *Client) query(ctx context.Context, op string, build func(mode string) Command, parse func(mode string, out []byte) error) error {
 	mode := c.modeFor(build(ModeJSON).Name)
 	cmd := build(mode)

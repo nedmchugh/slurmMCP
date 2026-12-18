@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest a new tool, resource or behaviour
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to do
+      description: The question you want to ask about your cluster, or the task you want to do, and why the current tools don't cover it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: For example, a new tool and its arguments, and which Slurm commands it would run.
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and permissions
+      description: Would it change cluster state? Which Slurm permissions would it need? Should --read-only or --allow-node-admin disable it?

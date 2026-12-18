@@ -1,0 +1,54 @@
+name: Bug report
+description: Something slurm-mcp does wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please don't include secrets, internal
+        host names or other people's job details you aren't allowed to share.
+        For security issues, see SECURITY.md instead of opening an issue.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did (which tool, with which arguments), what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: slurm-mcp version
+      description: Output of `slurm-mcp -version`
+    validations:
+      required: true
+  - type: textarea
+    id: health
+    attributes:
+      label: cluster_health output
+      description: The JSON from the `cluster_health` tool (Slurm version, parse mode, commands found, controller and accounting status).
+      render: json
+  - type: input
+    id: slurm
+    attributes:
+      label: Slurm version and how it is installed
+      placeholder: "24.11.5, distribution packages on Rocky Linux 9"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log
+      description: |
+        Run slurm-mcp with `-log-level=debug` and paste the relevant part of its
+        stderr. It shows each Slurm command with its arguments, exit code and
+        stderr.
+      render: text
+  - type: input
+    id: flags
+    attributes:
+      label: Flags and environment
+      placeholder: "-read-only -parse-mode=auto, SLURM_MCP_TIMEOUT=60s"
+  - type: input
+    id: host
+    attributes:
+      label: MCP host
+      placeholder: "Claude Code 2.x on Linux"

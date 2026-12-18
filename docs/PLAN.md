@@ -15,7 +15,7 @@ interrupted build can be resumed from the first unchecked item.
 - [x] Phase 4: fake Slurm binaries and standalone e2e suite (all degradation
       scenarios)
 - [x] Phase 5: live e2e mode, single-node test cluster, e2e-live.yml
-- [ ] Phase 6: documentation, release.yml, dependabot, templates, final
+- [x] Phase 6: documentation, release.yml, dependabot, templates, final
       quality pass
 
 Each phase ends with `make lint test-race` (plus the e2e targets once they

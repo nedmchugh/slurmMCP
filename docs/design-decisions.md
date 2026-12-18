@@ -12,6 +12,47 @@ provides stdio and in-memory transports, typed tool handlers with JSON
 Schema generation and input validation, resource templates, and a client
 used by the tests. There was no reason to prefer a third-party library.
 
+## stdio transport only
+
+slurm-mcp speaks MCP only over stdio. The host starts it as a subprocess,
+on a machine where the Slurm commands work, as the user whose Slurm
+permissions it should have. This keeps the security model simple: there
+is no network listener to protect, no authentication to get right, and
+no question of which user a request runs as. It is whoever started the
+process, and Slurm enforces that user's permissions. An HTTP transport
+would need authentication, authorisation and a decision about
+impersonation (one service account acting for many users is exactly what
+Slurm's permission model avoids). It can be added later if there is a
+need, behind its own design.
+
+Since stdout is the protocol channel, everything else goes to stderr,
+including `-version` and `-help`. A linter rule (forbidigo) bans
+`fmt.Print*` and `os.Stdout` in the server's code.
+
+## No srun (or salloc) tool
+
+The server submits batch jobs (`sbatch`) but has no tool to run
+interactive or blocking commands with `srun` or `salloc`. Those commands:
+
+- hold a terminal and a process for the whole run;
+- stream output that doesn't fit a request/response tool call;
+- can hang indefinitely waiting for resources;
+- give a model a direct way to run arbitrary commands on compute nodes,
+  which is a much bigger capability than queueing a script that the
+  scheduler, limits and accounting all see.
+
+`submit_job` plus `get_job_status` covers the same need asynchronously,
+within the scheduler's controls. The test cluster's smoke test uses
+`srun`, but only as a test of the cluster.
+
+## Few, specific tools
+
+The tools map to the questions people ask about a cluster: what state
+are the nodes in, where is my job, why is it pending, is Slurm healthy.
+There is no generic "run this Slurm command" tool. Each tool's inputs are
+validated against a narrow schema, and the set of commands and options
+slurm-mcp can run is fixed in `internal/slurm/commands.go`.
+
 ## Real fixtures from containerised Slurm releases
 
 Parser fixtures are recorded from real Slurm (21.08, 22.05, 23.11, 24.11)

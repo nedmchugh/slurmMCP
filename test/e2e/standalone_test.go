@@ -149,12 +149,24 @@ func (fc *fakeCluster) invocations() []fakeInvocation {
 	return out
 }
 
-var versions = []string{"21.08", "22.05", "23.11", "24.11"}
+// recordedVersions lists the Slurm releases in testdata/.
+func recordedVersions(t *testing.T) []string {
+	t.Helper()
+	dirs, err := filepath.Glob(filepath.Join(repoRoot, "testdata", "slurm-*"))
+	if err != nil || len(dirs) == 0 {
+		t.Fatalf("no recorded releases in testdata: %v", err)
+	}
+	var out []string
+	for _, d := range dirs {
+		out = append(out, strings.TrimPrefix(filepath.Base(d), "slurm-"))
+	}
+	return out
+}
 
 // TestHealthyCluster drives every tool and resource against each recorded
 // Slurm release.
 func TestHealthyCluster(t *testing.T) {
-	for _, version := range versions {
+	for _, version := range recordedVersions(t) {
 		t.Run(version, func(t *testing.T) {
 			t.Parallel()
 			fc := newFakeCluster(t, version)
