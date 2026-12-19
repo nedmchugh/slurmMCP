@@ -1,0 +1,43 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+# Dependency review on pull requests: fails when a pull request adds or
+# changes a dependency with a known vulnerability of moderate severity or
+# worse, or with a licence outside the allowlist below. Same configuration
+# as the Transporter project.
+name: dependency-review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependency-review:
+    # Dependency review needs GitHub Advanced Security on private
+    # repositories, so this runs only on a public repository or when the
+    # repository variable ENABLE_CODE_SCANNING is "true". Otherwise the job
+    # is skipped, which satisfies a required check. Comparing visibility to
+    # 'public' is false when it is missing.
+    if: github.event.repository.visibility == 'public' || vars.ENABLE_CODE_SCANNING == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: moderate
+          # Permissive licences compatible with MPL-2.0 (docs/dependencies.md).
+          # LicenseRef-scancode-google-patent-license-golang is the PATENTS
+          # grant that ships with golang.org/x modules alongside
+          # BSD-3-Clause. It grants patent rights; the grant ends only if you
+          # bring patent litigation against Go.
+          allow-licenses: MIT, BSD-2-Clause, BSD-3-Clause, ISC, Apache-2.0, MPL-2.0, 0BSD, Unlicense, CC0-1.0, LicenseRef-scancode-google-patent-license-golang

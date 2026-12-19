@@ -28,6 +28,7 @@ job is renamed never reports, and blocks every pull request.
 | ci | `build (arm64)` | `make build` for linux/arm64 |
 | ci | `docker build` | `scripts/docker-build.sh`: linux/amd64 and linux/arm64 built in Docker, checksums verified |
 | codeql | `CodeQL (go)` | CodeQL security-and-quality queries |
+| dependency-review | `dependency-review` | fails if the pull request adds or changes a dependency with a known vulnerability (moderate or worse) or a licence outside the allowlist in `dependency-review.yml` |
 
 Not required:
 
@@ -38,9 +39,12 @@ Not required:
 - The separate `CodeQL` check that GitHub code scanning adds is not
   required; the `CodeQL (go)` job is.
 
-The repository is public, so CodeQL can upload its results. On a private
-repository, CodeQL needs GitHub Advanced Security (GitHub Code Security);
-without it, leave `CodeQL (go)` out of the required checks.
+The repository is public, so CodeQL and dependency review always run. On
+a private repository, both need GitHub Advanced Security (GitHub Code
+Security). Without it, leave `CodeQL (go)` out of the required checks;
+the `dependency-review` job is skipped unless the repository variable
+`ENABLE_CODE_SCANNING` is `true`, and a skipped job still satisfies a
+required check.
 
 ## Settings for `main`
 
@@ -84,6 +88,7 @@ What this means in practice:
 | Automatically delete head branches | no |
 | Allow auto-merge | no |
 | Private vulnerability reporting | enabled (used by `SECURITY.md` and `CODE_OF_CONDUCT.md`) |
+| Dependency graph | enabled (needed by dependency review) |
 | Dependabot alerts | enabled |
 | Dependabot security updates | enabled (version updates run from `.github/dependabot.yml`) |
 | Code scanning | enabled (CodeQL, from `codeql.yml`) |
@@ -108,7 +113,8 @@ gh api -X PUT repos/nedmchugh/slurmMCP/branches/main/protection \
       {"context": "build (amd64)"},
       {"context": "build (arm64)"},
       {"context": "docker build"},
-      {"context": "CodeQL (go)"}
+      {"context": "CodeQL (go)"},
+      {"context": "dependency-review"}
     ]
   },
   "enforce_admins": true,

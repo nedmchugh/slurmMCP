@@ -46,7 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A container-based single-node test cluster (for testing only), with a
   smoke test and a script that runs the live suite in it.
 - CI (lint, licence headers, tests with race detector and coverage, fuzz,
-  e2e, govulncheck, builds), CodeQL, a manual live e2e workflow, and
+  e2e, govulncheck, builds), CodeQL, dependency review (vulnerabilities and
+  licence allowlist), a manual live e2e workflow, and
   GoReleaser-based releases for linux/amd64 and linux/arm64.
 
 [Unreleased]: https://github.com/nedmchugh/slurmMCP/commits/main

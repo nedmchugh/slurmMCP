@@ -10,7 +10,7 @@ library.
 | Module | Version | License | Purpose |
 |--------|---------|---------|---------|
 | [`github.com/modelcontextprotocol/go-sdk`](https://github.com/modelcontextprotocol/go-sdk) | v1.9.1 | Apache-2.0 and MIT (see below) | MCP protocol, stdio transport, typed tools, resources; the in-memory and command transports and the client used by the tests |
-| [`github.com/google/jsonschema-go`](https://github.com/google/jsonschema-go) | v0.4.3 | MIT | the JSON Schema types for the hand-written tool input schemas (the SDK uses it to validate tool calls) |
+| [`github.com/google/jsonschema-go`](https://github.com/google/jsonschema-go) | v0.4.4 | MIT | the JSON Schema types for the hand-written tool input schemas (the SDK uses it to validate tool calls) |
 
 The SDK's LICENSE file says the MCP project is moving from MIT to
 Apache-2.0. New contributions are Apache-2.0, and contributions whose
@@ -55,8 +55,12 @@ commands only as separate programs.
 
 ## Updating
 
-Dependabot opens weekly pull requests for Go modules and GitHub Actions
-(`.github/dependabot.yml`). When the module graph changes, check the
+Dependabot opens weekly pull requests for Go modules, GitHub Actions and
+the Docker build's Go image (`.github/dependabot.yml`). The
+`dependency-review` check fails a pull request that adds a dependency with
+a known vulnerability or a licence outside the allowlist in
+`.github/workflows/dependency-review.yml`; that list holds only permissive
+licences compatible with MPL-2.0. When the module graph changes, check the
 licences of any new modules and update this file. `go list -deps
 -f '{{if not .Standard}}{{.Module}}{{end}}' ./cmd/slurm-mcp | sort -u`
 lists what is linked.
