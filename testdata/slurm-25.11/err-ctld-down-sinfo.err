@@ -1,0 +1,11 @@
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number -4
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number -3
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number -2
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number -1
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 0
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 1
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 2
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 3
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 4
+sinfo: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 5
+slurm_load_partitions: Unable to contact slurm controller (connect failure)

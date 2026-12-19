@@ -1,0 +1,41 @@
+{
+  "nodes": [],
+  "last_update": {
+    "set": true,
+    "infinite": false,
+    "number": 1797638632
+  },
+  "meta": {
+    "plugin": {
+      "type": "",
+      "name": "",
+      "data_parser": "data_parser\/v0.0.44",
+      "accounting_storage": "accounting_storage\/slurmdbd"
+    },
+    "client": {
+      "source": "",
+      "user": "root",
+      "group": "root"
+    },
+    "command": [
+      "show",
+      "node"
+    ],
+    "slurm": {
+      "version": {
+        "major": "25",
+        "micro": "2",
+        "minor": "11"
+      },
+      "release": "25.11.2",
+      "cluster": "testcluster"
+    }
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "description": "No nodes to dump",
+      "source": ""
+    }
+  ]
+}

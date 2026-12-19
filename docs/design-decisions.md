@@ -55,7 +55,7 @@ slurm-mcp can run is fixed in `internal/slurm/commands.go`.
 
 ## Real fixtures from containerised Slurm releases
 
-Parser fixtures are recorded from real Slurm (21.08, 22.05, 23.11, 24.11)
+Parser fixtures are recorded from real Slurm (21.08, 22.05, 23.11, 24.11, 25.11, 26.05)
 running in containers built from distribution packages, by a script that
 drives each cluster through the same scenario. Recording rather than
 writing fixtures from documentation found several behaviours the

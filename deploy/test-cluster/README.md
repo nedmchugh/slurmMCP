@@ -60,6 +60,8 @@ Each base image provides a different Slurm release from its packages:
 
 | `SLURM_BASE_IMAGE`         | Slurm   |
 |----------------------------|---------|
+| `debian:testing`           | 26.05   |
+| `ubuntu:resolute`          | 25.11   |
 | `debian:trixie` (default)  | 24.11   |
 | `ubuntu:24.04`             | 23.11   |
 | `debian:bookworm`          | 22.05   |

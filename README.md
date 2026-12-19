@@ -54,7 +54,7 @@ output and Slurm command.
   the commands do.
 - **Accounting (slurmdbd)** is optional. Without it, everything works
   except history of finished jobs, and slurm-mcp tells you so.
-- **Slurm 21.08 or later.** Tested against 21.08, 22.05, 23.11 and 24.11.
+- **Slurm 21.08 or later.** Tested against 21.08, 22.05, 23.11, 24.11, 25.11 and 26.05.
   JSON output is used from 23.02 and text output before that.
 - Linux on amd64 or arm64. It should build on other Unix systems.
 

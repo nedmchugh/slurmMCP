@@ -1,0 +1,11 @@
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number -4
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number -3
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number -2
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number -1
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 0
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 1
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 2
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 3
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 4
+squeue: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: Inappropriate ioctl for device, attempt number 5
+slurm_load_jobs error: Unable to contact slurm controller (connect failure)

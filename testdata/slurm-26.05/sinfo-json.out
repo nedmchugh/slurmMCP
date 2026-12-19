@@ -1,0 +1,954 @@
+{
+  "sinfo": [
+    {
+      "port": 0,
+      "node": {
+        "state": [
+          "ALLOCATED",
+          "DRAIN"
+        ]
+      },
+      "nodes": {
+        "allocated": 1,
+        "idle": 0,
+        "other": 0,
+        "total": 1,
+        "hostnames": [],
+        "addresses": [],
+        "nodes": [
+          "c1"
+        ]
+      },
+      "cpus": {
+        "allocated": 4,
+        "idle": 0,
+        "other": 0,
+        "total": 4,
+        "minimum": 4,
+        "maximum": 4,
+        "load": {
+          "minimum": 70,
+          "maximum": 70
+        },
+        "per_node": {
+          "max": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        }
+      },
+      "sockets": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "cores": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "threads": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "disk": {
+        "minimum": 0,
+        "maximum": 0
+      },
+      "memory": {
+        "minimum": 1000,
+        "maximum": 1000,
+        "free": {
+          "minimum": {
+            "set": true,
+            "infinite": false,
+            "number": 4777
+          },
+          "maximum": {
+            "set": true,
+            "infinite": false,
+            "number": 4777
+          }
+        },
+        "allocated": 0
+      },
+      "weight": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "features": {
+        "total": "",
+        "active": ""
+      },
+      "gres": {
+        "total": "",
+        "used": ""
+      },
+      "cluster": "",
+      "comment": "",
+      "extra": "",
+      "reason": {
+        "description": "maintenance: disk | replace",
+        "time": 1797638627
+      },
+      "reservation": "",
+      "reason_set_by_user": "root",
+      "resource_spec": {
+        "cpus": "",
+        "memory": 0
+      },
+      "partition": {
+        "nodes": {
+          "allowed_allocation": "",
+          "configured": "c[1-2]",
+          "total": 2
+        },
+        "accounts": {
+          "allowed": "",
+          "deny": ""
+        },
+        "groups": {
+          "allowed": ""
+        },
+        "qos": {
+          "allowed": "",
+          "deny": "",
+          "assigned": ""
+        },
+        "alternate": "",
+        "tres": {
+          "billing_weights": "",
+          "configured": "cpu=8,mem=2000M,node=2,billing=8"
+        },
+        "cluster": "",
+        "select_type": [
+          "NONE"
+        ],
+        "cpus": {
+          "task_binding": [],
+          "total": 8
+        },
+        "defaults": {
+          "memory_per_cpu": 0,
+          "partition_memory_per_cpu": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "partition_memory_per_node": {
+            "set": true,
+            "infinite": false,
+            "number": 0
+          },
+          "time": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "job": ""
+        },
+        "flags": [
+          "DEFAULT"
+        ],
+        "partition": {
+          "exclusive": "NO",
+          "oversubscribe": "NO",
+          "state": [
+            "UP"
+          ]
+        },
+        "grace_time": 0,
+        "maximums": {
+          "cpus_per_node": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "cpus_per_socket": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "memory_per_cpu": 0,
+          "partition_memory_per_cpu": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "partition_memory_per_node": {
+            "set": true,
+            "infinite": false,
+            "number": 0
+          },
+          "nodes": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "shares": 0,
+          "oversubscribe": {
+            "jobs": 0,
+            "flags": []
+          },
+          "time": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "over_time_limit": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "minimums": {
+          "nodes": 0
+        },
+        "name": "debug",
+        "node_sets": "",
+        "preempt_mode": [
+          "CLUSTER_GLOBAL"
+        ],
+        "priority": {
+          "job_factor": 1,
+          "tier": 1
+        },
+        "timeouts": {
+          "resume": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "suspend": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "topology": "",
+        "suspend_time": {
+          "set": false,
+          "infinite": false,
+          "number": 0
+        }
+      }
+    },
+    {
+      "port": 6818,
+      "node": {
+        "state": [
+          "DOWN"
+        ]
+      },
+      "nodes": {
+        "allocated": 0,
+        "idle": 0,
+        "other": 1,
+        "total": 1,
+        "hostnames": [],
+        "addresses": [],
+        "nodes": [
+          "c2"
+        ]
+      },
+      "cpus": {
+        "allocated": 0,
+        "idle": 0,
+        "other": 4,
+        "total": 4,
+        "minimum": 4,
+        "maximum": 4,
+        "load": {
+          "minimum": 0,
+          "maximum": 0
+        },
+        "per_node": {
+          "max": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        }
+      },
+      "sockets": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "cores": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "threads": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "disk": {
+        "minimum": 0,
+        "maximum": 0
+      },
+      "memory": {
+        "minimum": 1000,
+        "maximum": 1000,
+        "free": {
+          "minimum": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "maximum": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "allocated": 0
+      },
+      "weight": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "features": {
+        "total": "",
+        "active": ""
+      },
+      "gres": {
+        "total": "",
+        "used": ""
+      },
+      "cluster": "",
+      "comment": "",
+      "extra": "",
+      "reason": {
+        "description": "slurmd not running | test",
+        "time": 1797638618
+      },
+      "reservation": "",
+      "reason_set_by_user": "root",
+      "resource_spec": {
+        "cpus": "",
+        "memory": 0
+      },
+      "partition": {
+        "nodes": {
+          "allowed_allocation": "",
+          "configured": "c[1-2]",
+          "total": 2
+        },
+        "accounts": {
+          "allowed": "",
+          "deny": ""
+        },
+        "groups": {
+          "allowed": ""
+        },
+        "qos": {
+          "allowed": "",
+          "deny": "",
+          "assigned": ""
+        },
+        "alternate": "",
+        "tres": {
+          "billing_weights": "",
+          "configured": "cpu=8,mem=2000M,node=2,billing=8"
+        },
+        "cluster": "",
+        "select_type": [
+          "NONE"
+        ],
+        "cpus": {
+          "task_binding": [],
+          "total": 8
+        },
+        "defaults": {
+          "memory_per_cpu": 0,
+          "partition_memory_per_cpu": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "partition_memory_per_node": {
+            "set": true,
+            "infinite": false,
+            "number": 0
+          },
+          "time": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "job": ""
+        },
+        "flags": [
+          "DEFAULT"
+        ],
+        "partition": {
+          "exclusive": "NO",
+          "oversubscribe": "NO",
+          "state": [
+            "UP"
+          ]
+        },
+        "grace_time": 0,
+        "maximums": {
+          "cpus_per_node": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "cpus_per_socket": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "memory_per_cpu": 0,
+          "partition_memory_per_cpu": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "partition_memory_per_node": {
+            "set": true,
+            "infinite": false,
+            "number": 0
+          },
+          "nodes": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "shares": 0,
+          "oversubscribe": {
+            "jobs": 0,
+            "flags": []
+          },
+          "time": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "over_time_limit": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "minimums": {
+          "nodes": 0
+        },
+        "name": "debug",
+        "node_sets": "",
+        "preempt_mode": [
+          "CLUSTER_GLOBAL"
+        ],
+        "priority": {
+          "job_factor": 1,
+          "tier": 1
+        },
+        "timeouts": {
+          "resume": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "suspend": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "topology": "",
+        "suspend_time": {
+          "set": false,
+          "infinite": false,
+          "number": 0
+        }
+      }
+    },
+    {
+      "port": 0,
+      "node": {
+        "state": [
+          "ALLOCATED",
+          "DRAIN"
+        ]
+      },
+      "nodes": {
+        "allocated": 1,
+        "idle": 0,
+        "other": 0,
+        "total": 1,
+        "hostnames": [],
+        "addresses": [],
+        "nodes": [
+          "c1"
+        ]
+      },
+      "cpus": {
+        "allocated": 4,
+        "idle": 0,
+        "other": 0,
+        "total": 4,
+        "minimum": 4,
+        "maximum": 4,
+        "load": {
+          "minimum": 70,
+          "maximum": 70
+        },
+        "per_node": {
+          "max": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        }
+      },
+      "sockets": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "cores": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "threads": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "disk": {
+        "minimum": 0,
+        "maximum": 0
+      },
+      "memory": {
+        "minimum": 1000,
+        "maximum": 1000,
+        "free": {
+          "minimum": {
+            "set": true,
+            "infinite": false,
+            "number": 4777
+          },
+          "maximum": {
+            "set": true,
+            "infinite": false,
+            "number": 4777
+          }
+        },
+        "allocated": 0
+      },
+      "weight": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "features": {
+        "total": "",
+        "active": ""
+      },
+      "gres": {
+        "total": "",
+        "used": ""
+      },
+      "cluster": "",
+      "comment": "",
+      "extra": "",
+      "reason": {
+        "description": "maintenance: disk | replace",
+        "time": 1797638627
+      },
+      "reservation": "",
+      "reason_set_by_user": "root",
+      "resource_spec": {
+        "cpus": "",
+        "memory": 0
+      },
+      "partition": {
+        "nodes": {
+          "allowed_allocation": "",
+          "configured": "c[1-2]",
+          "total": 2
+        },
+        "accounts": {
+          "allowed": "",
+          "deny": ""
+        },
+        "groups": {
+          "allowed": ""
+        },
+        "qos": {
+          "allowed": "",
+          "deny": "",
+          "assigned": ""
+        },
+        "alternate": "",
+        "tres": {
+          "billing_weights": "",
+          "configured": "cpu=8,mem=2000M,node=2,billing=8"
+        },
+        "cluster": "",
+        "select_type": [
+          "NONE"
+        ],
+        "cpus": {
+          "task_binding": [],
+          "total": 8
+        },
+        "defaults": {
+          "memory_per_cpu": 0,
+          "partition_memory_per_cpu": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "partition_memory_per_node": {
+            "set": true,
+            "infinite": false,
+            "number": 0
+          },
+          "time": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "job": ""
+        },
+        "flags": [],
+        "partition": {
+          "exclusive": "NO",
+          "oversubscribe": "NO",
+          "state": [
+            "UP"
+          ]
+        },
+        "grace_time": 0,
+        "maximums": {
+          "cpus_per_node": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "cpus_per_socket": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "memory_per_cpu": 0,
+          "partition_memory_per_cpu": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "partition_memory_per_node": {
+            "set": true,
+            "infinite": false,
+            "number": 0
+          },
+          "nodes": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "shares": 0,
+          "oversubscribe": {
+            "jobs": 0,
+            "flags": []
+          },
+          "time": {
+            "set": true,
+            "infinite": false,
+            "number": 10080
+          },
+          "over_time_limit": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "minimums": {
+          "nodes": 0
+        },
+        "name": "long",
+        "node_sets": "",
+        "preempt_mode": [
+          "CLUSTER_GLOBAL"
+        ],
+        "priority": {
+          "job_factor": 1,
+          "tier": 1
+        },
+        "timeouts": {
+          "resume": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "suspend": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "topology": "",
+        "suspend_time": {
+          "set": false,
+          "infinite": false,
+          "number": 0
+        }
+      }
+    },
+    {
+      "port": 6818,
+      "node": {
+        "state": [
+          "DOWN"
+        ]
+      },
+      "nodes": {
+        "allocated": 0,
+        "idle": 0,
+        "other": 1,
+        "total": 1,
+        "hostnames": [],
+        "addresses": [],
+        "nodes": [
+          "c2"
+        ]
+      },
+      "cpus": {
+        "allocated": 0,
+        "idle": 0,
+        "other": 4,
+        "total": 4,
+        "minimum": 4,
+        "maximum": 4,
+        "load": {
+          "minimum": 0,
+          "maximum": 0
+        },
+        "per_node": {
+          "max": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          }
+        }
+      },
+      "sockets": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "cores": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "threads": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "disk": {
+        "minimum": 0,
+        "maximum": 0
+      },
+      "memory": {
+        "minimum": 1000,
+        "maximum": 1000,
+        "free": {
+          "minimum": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "maximum": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "allocated": 0
+      },
+      "weight": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "features": {
+        "total": "",
+        "active": ""
+      },
+      "gres": {
+        "total": "",
+        "used": ""
+      },
+      "cluster": "",
+      "comment": "",
+      "extra": "",
+      "reason": {
+        "description": "slurmd not running | test",
+        "time": 1797638618
+      },
+      "reservation": "",
+      "reason_set_by_user": "root",
+      "resource_spec": {
+        "cpus": "",
+        "memory": 0
+      },
+      "partition": {
+        "nodes": {
+          "allowed_allocation": "",
+          "configured": "c[1-2]",
+          "total": 2
+        },
+        "accounts": {
+          "allowed": "",
+          "deny": ""
+        },
+        "groups": {
+          "allowed": ""
+        },
+        "qos": {
+          "allowed": "",
+          "deny": "",
+          "assigned": ""
+        },
+        "alternate": "",
+        "tres": {
+          "billing_weights": "",
+          "configured": "cpu=8,mem=2000M,node=2,billing=8"
+        },
+        "cluster": "",
+        "select_type": [
+          "NONE"
+        ],
+        "cpus": {
+          "task_binding": [],
+          "total": 8
+        },
+        "defaults": {
+          "memory_per_cpu": 0,
+          "partition_memory_per_cpu": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "partition_memory_per_node": {
+            "set": true,
+            "infinite": false,
+            "number": 0
+          },
+          "time": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "job": ""
+        },
+        "flags": [],
+        "partition": {
+          "exclusive": "NO",
+          "oversubscribe": "NO",
+          "state": [
+            "UP"
+          ]
+        },
+        "grace_time": 0,
+        "maximums": {
+          "cpus_per_node": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "cpus_per_socket": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "memory_per_cpu": 0,
+          "partition_memory_per_cpu": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "partition_memory_per_node": {
+            "set": true,
+            "infinite": false,
+            "number": 0
+          },
+          "nodes": {
+            "set": false,
+            "infinite": true,
+            "number": 0
+          },
+          "shares": 0,
+          "oversubscribe": {
+            "jobs": 0,
+            "flags": []
+          },
+          "time": {
+            "set": true,
+            "infinite": false,
+            "number": 10080
+          },
+          "over_time_limit": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "minimums": {
+          "nodes": 0
+        },
+        "name": "long",
+        "node_sets": "",
+        "preempt_mode": [
+          "CLUSTER_GLOBAL"
+        ],
+        "priority": {
+          "job_factor": 1,
+          "tier": 1
+        },
+        "timeouts": {
+          "resume": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          },
+          "suspend": {
+            "set": false,
+            "infinite": false,
+            "number": 0
+          }
+        },
+        "topology": "",
+        "suspend_time": {
+          "set": false,
+          "infinite": false,
+          "number": 0
+        }
+      }
+    }
+  ],
+  "meta": {
+    "plugin": {
+      "type": "",
+      "name": "",
+      "data_parser": "data_parser\/v0.0.45",
+      "accounting_storage": "accounting_storage\/slurmdbd"
+    },
+    "client": {
+      "source": "",
+      "user": "root",
+      "group": "root"
+    },
+    "command": [
+      "sinfo",
+      "--json"
+    ],
+    "slurm": {
+      "version": {
+        "major": "26",
+        "micro": "5",
+        "minor": "05"
+      },
+      "release": "26.05.5",
+      "cluster": "testcluster"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

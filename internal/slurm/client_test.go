@@ -360,7 +360,7 @@ func TestListJobsDegradesWhenAccountingFails(t *testing.T) {
 	})
 	// sacct before 23.02 exits 0 with slurmdbd down; every release must
 	// still report the history as unavailable rather than empty.
-	for _, v := range []string{"21.08", "22.05", "23.11", "24.11"} {
+	for _, v := range []string{"21.08", "22.05", "23.11", "24.11", "25.11", "26.05"} {
 		t.Run("slurmdbd down, text, "+v, func(t *testing.T) {
 			fe := (&fakeExec{}).
 				on("squeue", nil, fixture(t, "24.11", "jobs-text"), nil).

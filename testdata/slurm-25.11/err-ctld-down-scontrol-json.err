@@ -1,0 +1,11 @@
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number -4
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number -3
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number -2
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number -1
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 0
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 1
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 2
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 3
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 4
+scontrol: error: _xgetaddrinfo: getaddrinfo() failed: Name or service not known: No error, attempt number 5
+slurm_load_node error: Unable to contact slurm controller (connect failure)

@@ -107,7 +107,7 @@ Environment variables select the behaviour:
 The scenarios in `test/e2e/standalone_test.go`:
 
 - **A healthy cluster, for each recorded release** (21.08, 22.05, 23.11,
-  24.11): every tool, with successes and errors, and every resource. It
+  24.11, 25.11, 26.05): every tool, with successes and errors, and every resource. It
   also checks, from the fake's log, that the environment was sanitised,
   that `SBATCH_*` was kept, and that scripts reached sbatch on stdin or by
   path.

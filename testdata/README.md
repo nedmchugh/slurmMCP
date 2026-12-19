@@ -14,6 +14,8 @@ Nothing here was written by hand or reconstructed from documentation.
 | `slurm-22.05/` | 22.05.8 | `debian:bookworm`| OpenAPI v0.0.38          |
 | `slurm-23.11/` | 23.11.4 | `ubuntu:24.04`   | data_parser v0.0.40      |
 | `slurm-24.11/` | 24.11.5 | `debian:trixie`  | data_parser v0.0.42      |
+| `slurm-25.11/` | 25.11.2 | `ubuntu:resolute`| data_parser v0.0.44      |
+| `slurm-26.05/` | 26.05.5 | `debian:testing` | data_parser v0.0.45      |
 
 ## Layout
 
@@ -68,14 +70,14 @@ assert them.
   21.08's squeue leaves `user_name` empty. Auto mode therefore uses JSON
   only from 23.02 (see `minJSONVersion` in `internal/slurm/client.go`).
 - With slurmdbd stopped, `sacct` exits 0 on 21.08 and 22.05 (errors on
-  stderr, nothing on stdout) and 1 on 23.11 and 24.11. The client treats
+  stderr, nothing on stdout) and 1 from 23.11 on. The client treats
   the first case as a failure too.
 - `scancel` exits 0 silently for an unknown job ID on every release
   (`scancel-unknown-job`), so `cancel_job` checks the job first.
 - With the controller stopped, 21.08 and 22.05 fail name resolution
-  (`get_addr_info`) while 23.11 and 24.11 report `_xgetaddrinfo` and
+  (`get_addr_info`) while 23.11 and later report `_xgetaddrinfo` and
   "Unable to contact slurm controller"; with it hung, 23.11 reports
-  "Unexpected message received" where 24.11 reports "Socket timed out".
+  "Unexpected message received" where 24.11 and later report "Socket timed out".
 
 ## Adding a new Slurm release
 
