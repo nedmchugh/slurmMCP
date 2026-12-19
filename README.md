@@ -282,6 +282,8 @@ test cluster.
   way they are, including every workaround for Slurm behaviour.
 - [docs/dependencies.md](docs/dependencies.md): dependencies and their
   licences.
+- [docs/branch-protection.md](docs/branch-protection.md): the required
+  checks and branch protection settings for `main`.
 - [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
   [CHANGELOG.md](CHANGELOG.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 

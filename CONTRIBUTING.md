@@ -74,32 +74,10 @@ command and its output, with anything sensitive removed.
 
 ## Required checks
 
-Every pull request must pass these checks before it is merged:
-
-| Check (job name)              | Workflow     | What it runs |
-|-------------------------------|--------------|--------------|
-| `lint`                        | ci.yml       | `go mod tidy` check, licence headers, WORKAROUND list, `go vet`, golangci-lint (with the gofmt and goimports formatters) |
-| `unit tests (race, coverage)` | ci.yml       | `make cover`: unit tests with `-race`, coverage report uploaded as an artifact |
-| `fuzz (short)`                | ci.yml       | every fuzz target for 15 seconds |
-| `e2e (standalone)`            | ci.yml       | `make e2e`: the real binary against fake Slurm commands |
-| `govulncheck`                 | ci.yml       | known vulnerabilities in the code paths used |
-| `build (amd64)`               | ci.yml       | `make build` for linux/amd64 |
-| `build (arm64)`               | ci.yml       | `make build` for linux/arm64 |
-| `docker build`                | ci.yml       | `scripts/docker-build.sh`: linux/amd64 and linux/arm64 built in Docker, checksums verified |
-| `CodeQL (go)`                 | codeql.yml   | CodeQL security-and-quality queries |
-
-These are made required in the repository settings, not in the
-repository itself. In **Settings, then Rules, then Rulesets** (or
-**Branches, then Branch protection rules**), protect `main` and:
-
-- require a pull request before merging;
-- require status checks to pass, with every check in the table above;
-- require branches to be up to date before merging;
-- block force pushes.
-
-CodeQL on a private repository needs GitHub Advanced Security (GitHub
-Code Security). Without it, the `CodeQL (go)` check can't upload results;
-leave it out of the required checks in that case.
+Every pull request must pass the required status checks before it is
+merged, and `main` accepts changes only through pull requests. The checks,
+what each one runs, and the branch protection settings are listed in
+[docs/branch-protection.md](docs/branch-protection.md).
 
 The live end-to-end workflow (`e2e-live.yml`) is run by hand and isn't a
 required check. Run it, or `make e2e-live-cluster` locally, for changes
