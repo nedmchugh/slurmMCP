@@ -162,3 +162,57 @@ jobs:
           sha256sum -c SHA256SUMS
           test "$(ls slurm-mcp-* | wc -l)" -eq 2
           ./slurm-mcp-linux-amd64 -version
+
+  install:
+    # Keeps scripts/install.sh working: it installs /usr/local/bin/slurm-mcp
+    # for real (the runners have passwordless sudo) and must use root for
+    # the copy only. Linux only, like the builds.
+    name: install (${{ matrix.os }}, ${{ matrix.mode }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, mode: docker }
+          - { os: ubuntu-latest, mode: local }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: matrix.mode == 'local'
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          check-latest: true
+      - name: make /usr/local/bin root-only, as on a normal machine
+        # On the runners it is writable by the runner user, which the script
+        # would install into without sudo; this job tests the sudo path.
+        run: |
+          sudo chown root:root /usr/local/bin
+          sudo chmod 0755 /usr/local/bin
+          test ! -w /usr/local/bin
+      - name: refuse to run under sudo
+        run: |
+          if sudo -E env "PATH=$PATH" scripts/install.sh --${{ matrix.mode }}; then
+            echo "install.sh ran under sudo"; exit 1
+          fi
+          test ! -e /usr/local/bin/slurm-mcp
+          test ! -e bin && test ! -e dist
+      - name: install
+        run: scripts/install.sh --${{ matrix.mode }}
+      - name: check the installed binary
+        run: |
+          set -x
+          /usr/local/bin/slurm-mcp -version
+          test -n "$(find /usr/local/bin/slurm-mcp -user root)"
+          test -x /usr/local/bin/slurm-mcp
+          # The build ran as the runner user: no root-owned build output.
+          test -z "$(find bin dist -user root 2>/dev/null)"
+      - name: install again over the existing binary
+        run: scripts/install.sh --${{ matrix.mode }}
+      - name: install without root into a user directory
+        run: |
+          PREFIX="$RUNNER_TEMP/prefix" scripts/install.sh --${{ matrix.mode }}
+          test -n "$(find "$RUNNER_TEMP/prefix/bin/slurm-mcp" -user "$(id -un)")"
+          "$RUNNER_TEMP/prefix/bin/slurm-mcp" -version

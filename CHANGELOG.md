@@ -43,6 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Docker build (`scripts/docker-build.sh`, `make docker-build`) that
   cross-compiles linux/amd64 and linux/arm64 in a pinned Go container, so
   building needs only a Docker engine.
+- An install script (`scripts/install.sh`, `make install`) that builds for
+  this machine, in Docker or with Go, and installs
+  `/usr/local/bin/slurm-mcp` using root for the copy only, or a user
+  directory with `PREFIX` and no root.
 - A container-based single-node test cluster (for testing only), with a
   smoke test and a script that runs the live suite in it.
 - CI (lint, licence headers, tests with race detector and coverage, fuzz,
