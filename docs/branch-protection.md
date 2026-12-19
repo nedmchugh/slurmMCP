@@ -26,6 +26,8 @@ job is renamed never reports, and blocks every pull request.
 | ci | `govulncheck` | known vulnerabilities in the code paths used |
 | ci | `build (amd64)` | `make build` for linux/amd64 |
 | ci | `build (arm64)` | `make build` for linux/arm64 |
+| ci | `install (ubuntu-latest, docker)` | `scripts/install.sh --docker`: refuses under sudo, installs `/usr/local/bin/slurm-mcp` with root for the copy only, reinstalls, installs to a user `PREFIX` without root |
+| ci | `install (ubuntu-latest, local)` | the same with `--local` (Go and make on the runner) |
 | ci | `docker build` | `scripts/docker-build.sh`: linux/amd64 and linux/arm64 built in Docker, checksums verified |
 | codeql | `CodeQL (go)` | CodeQL security-and-quality queries |
 | dependency-review | `dependency-review` | fails if the pull request adds or changes a dependency with a known vulnerability (moderate or worse) or a licence outside the allowlist in `dependency-review.yml` |
@@ -113,6 +115,8 @@ gh api -X PUT repos/nedmchugh/slurmMCP/branches/main/protection \
       {"context": "build (amd64)"},
       {"context": "build (arm64)"},
       {"context": "docker build"},
+      {"context": "install (ubuntu-latest, docker)"},
+      {"context": "install (ubuntu-latest, local)"},
       {"context": "CodeQL (go)"},
       {"context": "dependency-review"}
     ]

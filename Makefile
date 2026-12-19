@@ -11,7 +11,7 @@ COVER_FILE  ?= coverage.out
 GOLANGCI    ?= golangci-lint
 
 .PHONY: all build test test-race cover fuzz e2e e2e-live e2e-live-cluster \
-        cluster-up cluster-down cluster-smoke docker-build lint fmt fmt-check vet \
+        cluster-up cluster-down cluster-smoke docker-build install lint fmt fmt-check vet \
         license-check workarounds vuln tidy-check clean help
 
 all: lint test-race build
@@ -24,6 +24,11 @@ build:
 ##               (needs only a Docker engine; PLATFORMS="linux/amd64" limits it)
 docker-build:
 	./scripts/docker-build.sh
+
+## install: build for this machine (in Docker) and install /usr/local/bin/slurm-mcp,
+##          using sudo for the copy only (PREFIX=~/.local needs no root)
+install:
+	./scripts/install.sh
 
 ## test: unit tests
 test:

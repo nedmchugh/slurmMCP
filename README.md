@@ -110,9 +110,28 @@ To use it from a Mac or Windows desktop, run it on a login node over SSH
 (see [Claude Desktop](#claude-desktop)).
 
 Options, as environment variables: `PLATFORMS="linux/amd64"` builds only
-that platform, `VERSION` sets the version stamped into the
-binaries (default: `git describe`), and `DOCKER` names the engine's CLI
-(default `docker`; only Docker has been tried). An optional first argument changes the output directory.
+that platform, `VERSION` sets the version stamped into the binaries
+(default: `git describe`), and `DOCKER` names the engine's CLI (default
+`docker`; only Docker has been tried). An optional first argument changes
+the output directory.
+
+**With the install script,** on the Linux machine where Slurm runs: it
+builds for that machine's architecture and installs the binary in one
+step.
+
+```sh
+git clone https://github.com/nedmchugh/slurmMCP && cd slurmMCP
+./scripts/install.sh                        # /usr/local/bin/slurm-mcp, Docker build
+./scripts/install.sh --local                # the same, built with Go and make
+PREFIX=$HOME/.local ./scripts/install.sh    # ~/.local/bin/slurm-mcp, no root needed
+```
+
+The build runs as you, never as root. Root is used only to copy the binary
+into a directory you can't write, through `sudo` (or `doas`), and the
+script checks that it can get root before building. Don't run it with
+`sudo`: it refuses, because the build would then leave root-owned files in
+the checkout. On a login node without root, use `PREFIX`. `make install`
+runs the script with the defaults.
 
 Check it: `slurm-mcp -version` prints the version on stderr.
 

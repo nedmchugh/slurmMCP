@@ -246,6 +246,44 @@ Docker build:
 - The `docker build` CI job runs the script, verifies the
   checksums and runs the Linux binary, so the build keeps working.
 
+## Install script
+
+`scripts/install.sh` (also `make install`) builds the binary for the host's
+architecture and installs it as `$PREFIX/bin/slurm-mcp`, by default
+`/usr/local/bin/slurm-mcp`. It is a port of the Transporter project's
+install script, with these differences:
+
+- Linux only, on amd64 and arm64, like the builds. On another OS it exits
+  with a pointer to installing on the cluster's login node.
+- `PREFIX` (default `/usr/local`) chooses the directory. slurm-mcp usually
+  runs on login nodes, where users rarely have root, so a target directory
+  the user can write (for example `PREFIX=$HOME/.local`) is installed
+  without elevation. Transporter installs only to `/usr/local/bin`.
+- The Docker build is limited to the host's architecture
+  (`PLATFORMS=linux/<arch>`), so only the binary it installs is built.
+
+As in Transporter:
+
+- The Docker build (see "Docker build") is the default; `--local` runs
+  `make build` with `GOOS` and `GOARCH` set to the host, so a stray `GOOS`
+  in the environment cannot install a binary for another platform. The
+  Docker binary is checked against `SHA256SUMS`, and either binary must run
+  (`-version`) before it is installed.
+- When root is needed, it is checked before the build (`sudo -v`, else
+  `doas true`), so a user without it finds out before waiting for a build.
+  Only `mkdir -p` and `install -m 0755` run elevated. Invoked under sudo or
+  doas (`SUDO_USER`/`DOAS_USER` set) the script refuses, since the build
+  would run as root and leave root-owned files in the checkout; a plain
+  root shell runs everything without elevation.
+- The `install` CI job runs the script for real on Ubuntu runners, which
+  have passwordless sudo, once with the Docker build and once with the
+  local build. It checks that a run under sudo is refused before
+  building, that the installed binary is root-owned and runs, that no build
+  output is root-owned, that a second run replaces the installed binary,
+  and that `PREFIX` installs into a user directory without root. There is
+  no macOS entry, unlike Transporter's, because slurm-mcp isn't built for
+  macOS.
+
 ## WORKAROUNDs
 
 Every `WORKAROUND:` marker in the repository (Go, shell, Dockerfile, YAML)
