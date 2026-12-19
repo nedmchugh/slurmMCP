@@ -33,12 +33,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   process-group kill), or output can't be parsed.
 - Configuration through flags or `SLURM_MCP_*` environment variables:
   `--timeout`, `--slurm-bin-dir`, `--log-level`, `--parse-mode`.
-- Parser fixtures recorded from real Slurm 21.08, 22.05, 23.11 and 24.11.
+- Parser fixtures recorded from real Slurm 21.08, 22.05, 23.11, 24.11,
+  25.11 and 26.05.
 - Tests:
   - unit tests;
   - fuzz tests for every parser and validator;
   - a standalone end-to-end suite with fake Slurm commands written in Go;
   - an opt-in live end-to-end suite.
+- A Docker build (`scripts/docker-build.sh`, `make docker-build`) that
+  cross-compiles linux/amd64 and linux/arm64 in a pinned Go container, so
+  building needs only a Docker engine.
 - A container-based single-node test cluster (for testing only), with a
   smoke test and a script that runs the live suite in it.
 - CI (lint, licence headers, tests with race detector and coverage, fuzz,

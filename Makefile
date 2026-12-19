@@ -11,7 +11,7 @@ COVER_FILE  ?= coverage.out
 GOLANGCI    ?= golangci-lint
 
 .PHONY: all build test test-race cover fuzz e2e e2e-live e2e-live-cluster \
-        cluster-up cluster-down cluster-smoke lint fmt fmt-check vet \
+        cluster-up cluster-down cluster-smoke docker-build lint fmt fmt-check vet \
         license-check workarounds vuln tidy-check clean help
 
 all: lint test-race build
@@ -19,6 +19,11 @@ all: lint test-race build
 ## build: compile bin/slurm-mcp
 build:
 	CGO_ENABLED=0 $(GO) build -trimpath -ldflags '$(LDFLAGS)' -o $(BIN_DIR)/slurm-mcp ./cmd/slurm-mcp
+
+## docker-build: cross-compile linux/amd64 and linux/arm64 in Docker into dist/docker/
+##               (needs only a Docker engine; PLATFORMS="linux/amd64" limits it)
+docker-build:
+	./scripts/docker-build.sh
 
 ## test: unit tests
 test:

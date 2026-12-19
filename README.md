@@ -86,6 +86,34 @@ git clone https://github.com/nedmchugh/slurmMCP && cd slurmMCP
 make build        # writes bin/slurm-mcp (static, CGO_ENABLED=0)
 ```
 
+**From source, with only Docker:** no Go, `make` or other tools needed on
+the machine. The build runs in a pinned Go container and cross-compiles
+for Linux on amd64 and arm64:
+
+```sh
+git clone https://github.com/nedmchugh/slurmMCP && cd slurmMCP
+./scripts/docker-build.sh      # or: make docker-build
+```
+
+This writes `dist/docker/` with two static binaries,
+`slurm-mcp-linux-amd64` and `slurm-mcp-linux-arm64`, plus `SHA256SUMS` and
+`LICENSE`. Docker can run on any OS, including a Mac. Copy the binary for
+the architecture of the machine where Slurm runs to that machine, as
+`slurm-mcp`, for example:
+
+```sh
+install -m 0755 dist/docker/slurm-mcp-linux-amd64 ~/.local/bin/slurm-mcp
+```
+
+Only Linux is built, because slurm-mcp needs the Slurm client commands.
+To use it from a Mac or Windows desktop, run it on a login node over SSH
+(see [Claude Desktop](#claude-desktop)).
+
+Options, as environment variables: `PLATFORMS="linux/amd64"` builds only
+that platform, `VERSION` sets the version stamped into the
+binaries (default: `git describe`), and `DOCKER` names the engine's CLI
+(default `docker`; only Docker has been tried). An optional first argument changes the output directory.
+
 Check it: `slurm-mcp -version` prints the version on stderr.
 
 ## Quick start

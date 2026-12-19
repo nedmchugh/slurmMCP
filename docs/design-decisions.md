@@ -215,6 +215,37 @@ for checking what a cluster supports. In auto mode a command that rejects
 `--json` falls back to text, and node queries fall back from `scontrol`
 to `sinfo` when only `sinfo` is installed.
 
+## Docker build
+
+`scripts/docker-build.sh` (also `make docker-build`) builds linux/amd64 and
+linux/arm64 inside Docker and copies the binaries, `SHA256SUMS` and `LICENSE` to
+`dist/docker/`, so a developer needs only a Docker engine, not Go, `make`
+or the linters. It follows the same design as the Transporter project's
+Docker build:
+
+- The Go image, `golang:1.27.5-bookworm`, matches `go.mod`'s toolchain line
+  and is pinned by digest. Dependabot proposes updates.
+  `GOTOOLCHAIN=local` keeps the go command from fetching another
+  toolchain, so the pinned image is what builds.
+- The builder runs on the host's architecture (`--platform=$BUILDPLATFORM`)
+  and cross-compiles with `CGO_ENABLED=0`, so no emulation is needed.
+- `go mod verify` checks the module downloads against `go.sum`.
+- `.dockerignore` is an allowlist (`go.mod`, `go.sum`, `cmd/`, `internal/`,
+  `LICENSE`): nothing else, `.git` included, enters the build context. The
+  version is therefore computed on the host (`git describe`) and passed in
+  as a build argument.
+- The final stage is an empty (`scratch`) image holding only the
+  artifacts. The script creates a container from it without starting it
+  and copies them out with `docker cp`. The build needs BuildKit (the
+  default builder in current Docker), which sets `BUILDPLATFORM`.
+- Only Linux is built, on amd64 and arm64, the same pair as the GoReleaser
+  releases (maintainer decision). The code compiles for macOS and Windows,
+  but slurm-mcp needs the Slurm client commands, which run on Linux; from
+  a Mac or Windows desktop it is run on a login node over SSH. `PLATFORMS`
+  limits the build further.
+- The `docker build` CI job runs the script, verifies the
+  checksums and runs the Linux binary, so the build keeps working.
+
 ## WORKAROUNDs
 
 Every `WORKAROUND:` marker in the repository (Go, shell, Dockerfile, YAML)

@@ -1,0 +1,9 @@
+# Build context for the root Dockerfile: only what the binary is built
+# from. Everything else (.git, fixtures, docs, local builds) stays out.
+# deploy/test-cluster/ builds from its own directory and is not affected.
+*
+!go.mod
+!go.sum
+!cmd/
+!internal/
+!LICENSE

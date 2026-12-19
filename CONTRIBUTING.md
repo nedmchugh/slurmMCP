@@ -12,7 +12,13 @@ as described in [SECURITY.md](SECURITY.md), not in public issues.
 
 You need Go (the version in `go.mod` or later), `make`, and
 [golangci-lint v2](https://golangci-lint.run/) for `make lint`. Docker is
-needed only for the test cluster.
+needed only for the test cluster and the Docker build.
+
+To build without installing any of that, `./scripts/docker-build.sh` (or
+`make docker-build`) cross-compiles linux/amd64 and linux/arm64 in a
+container and writes the binaries to `dist/docker/`; only a Docker engine is needed. See
+[Install](README.md#install) for the options. If you change the
+`Dockerfile` or the script, run it before opening the pull request.
 
 ```sh
 make all          # lint, unit tests with the race detector, build
@@ -79,6 +85,7 @@ Every pull request must pass these checks before it is merged:
 | `govulncheck`                 | ci.yml       | known vulnerabilities in the code paths used |
 | `build (amd64)`               | ci.yml       | `make build` for linux/amd64 |
 | `build (arm64)`               | ci.yml       | `make build` for linux/arm64 |
+| `docker build`                | ci.yml       | `scripts/docker-build.sh`: linux/amd64 and linux/arm64 built in Docker, checksums verified |
 | `CodeQL (go)`                 | codeql.yml   | CodeQL security-and-quality queries |
 
 These are made required in the repository settings, not in the

@@ -144,3 +144,21 @@ jobs:
           GOOS: linux
           GOARCH: ${{ matrix.goarch }}
         run: make build BIN_DIR=bin/linux-${{ matrix.goarch }}
+
+  docker-build:
+    # Keeps the Docker build (Dockerfile, scripts/docker-build.sh) working.
+    name: docker build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build linux/amd64 and linux/arm64 in Docker
+        run: ./scripts/docker-build.sh
+      - name: check the artifacts
+        run: |
+          cd dist/docker
+          sha256sum -c SHA256SUMS
+          test "$(ls slurm-mcp-* | wc -l)" -eq 2
+          ./slurm-mcp-linux-amd64 -version
