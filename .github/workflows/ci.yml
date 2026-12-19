@@ -185,6 +185,13 @@ jobs:
         with:
           go-version: ${{ env.GO_VERSION }}
           check-latest: true
+      - name: make /usr/local/bin root-only, as on a normal machine
+        # On the runners it is writable by the runner user, which the script
+        # would install into without sudo; this job tests the sudo path.
+        run: |
+          sudo chown root:root /usr/local/bin
+          sudo chmod 0755 /usr/local/bin
+          test ! -w /usr/local/bin
       - name: refuse to run under sudo
         run: |
           if sudo -E env "PATH=$PATH" scripts/install.sh --${{ matrix.mode }}; then
